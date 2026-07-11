@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        try {
+            tailwind.config = {
+                darkMode: "class",
+                theme: {
+                    extend: {
+                        "colors": {
+                            "industrial-red": "#FF3B00",
+                            "industrial-black": "#0D0D0D",
+                            "outline": "#747878",
+                            "surface-container-low": "#f3f3f3",
+                            "surface": "#ffffff"
+                        },
+                        "spacing": {
+                            "xs": "4px",
+                            "sm": "8px",
+                            "md": "16px",
+                            "lg": "24px",
+                            "xl": "32px"
+                        },
+                        "fontFamily": {
+                            "label-bold": ["Inter", "sans-serif"],
+                            "label-reg": ["Inter", "sans-serif"],
+                            "headline-lg": ["Inter", "sans-serif"]
+                        }
+                    }
+                }
+            }
+        } catch (_e) { }
+    </script>
+</head>
+
+<body class="bg-surface text-industrial-black font-label-reg min-h-screen relative overflow-hidden m-0 p-0">
+    <!-- Background Screen Context -->
+    <div class="fixed inset-0 z-0 bg-gray-200">
+        <img alt="Menu Overview Background" class="w-full h-full object-cover" onerror="this.style.display='none'"
+            src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGZuN-JfO5wDQo6WonjPUie3bz1eUYDjy0oUp9_GICnA8H6GjF1JUQfcR7fNYmI9aV41hFvmRd_xqcxEL9dzGve6JK_fddQPflf5ptu5lXvqnpaagXnHaOBEz4pQXMYJGPyWkdlPljG-sa6LqB8H0Yw3ccFbYKNpaN19a9AZqjuhVFn1xEZZdAEvyIFvI_1-D-lUtro76LtAFLUNqlExQqta37BULzZuLYwv2rgSndCd9DQGQfIPA9" />
+    </div>
+    <!-- Solid 50% Black Overlay -->
+    <div class="fixed inset-0 bg-black/50 z-10" id="overlay"></div>
+    <!-- Right-aligned Side Panel -->
+    <div class="fixed top-0 right-0 h-full w-[30%] min-w-[380px] bg-white z-20 flex flex-col border-l-[2px] border-industrial-black shadow-none rounded-none transform-none"
+        id="side-panel">
+        <!-- Header -->
+        <div class="bg-industrial-black text-white flex justify-between items-center px-lg py-md rounded-none">
+            <h2 class="font-headline-lg text-[24px] font-black uppercase tracking-tight m-0">MANAGE CATEGORIES</h2>
+            <button
+                class="text-white hover:text-industrial-red transition-colors p-xs flex items-center justify-center rounded-none"
+                onclick="closePanel()">
+                <span class="material-symbols-outlined !text-[24px]">close</span>
+            </button>
+        </div>
+        <!-- Add Category Row -->
+        <div class="p-md border-b-[2px] border-industrial-black flex gap-xs bg-white rounded-none">
+            <input
+                class="flex-1 bg-white text-industrial-black border-[2px] border-industrial-black focus:ring-0 focus:border-industrial-black px-md py-sm font-label-bold text-[14px] uppercase placeholder:text-outline rounded-none"
+                placeholder="NEW CATEGORY NAME" type="text" />
+            <button
+                class="bg-industrial-red text-white w-12 h-12 flex items-center justify-center border-[2px] border-industrial-black hover:bg-industrial-black transition-colors shrink-0 rounded-none">
+                <span class="material-symbols-outlined font-bold">add</span>
+            </button>
+        </div>
+        <!-- Category List -->
+        <div class="flex-1 overflow-y-auto bg-white">
+            <!-- Row Item: PIZZA -->
+            <div
+                class="flex items-center px-md py-md border-b-[1px] border-industrial-black hover:bg-surface-container-low transition-colors rounded-none">
+                <div class="cursor-grab p-xs mr-sm text-industrial-black flex items-center justify-center">
+                    <span class="material-symbols-outlined">menu</span>
+                </div>
+                <div class="flex-1">
+                    <div class="font-label-bold text-[14px] font-bold uppercase text-industrial-black">PIZZA</div>
+                    <div class="font-label-reg text-[12px] text-outline mt-xs">12 ITEMS</div>
+                </div>
+                <div class="flex gap-md">
+                    <button
+                        class="font-label-bold text-[14px] font-bold text-industrial-black hover:text-industrial-red uppercase rounded-none">RENAME</button>
+                    <button
+                        class="font-label-bold text-[14px] font-bold text-industrial-black hover:text-industrial-red uppercase rounded-none">DELETE</button>
+                </div>
+            </div>
+            <!-- Row Item: PASTA -->
+            <div
+                class="flex items-center px-md py-md border-b-[1px] border-industrial-black hover:bg-surface-container-low transition-colors rounded-none">
+                <div class="cursor-grab p-xs mr-sm text-industrial-black flex items-center justify-center">
+                    <span class="material-symbols-outlined">menu</span>
+                </div>
+                <div class="flex-1">
+                    <div class="font-label-bold text-[14px] font-bold uppercase text-industrial-black">PASTA</div>
+                    <div class="font-label-reg text-[12px] text-outline mt-xs">8 ITEMS</div>
+                </div>
+                <div class="flex gap-md">
+                    <button
+                        class="font-label-bold text-[14px] font-bold text-industrial-black hover:text-industrial-red uppercase rounded-none">RENAME</button>
+                    <button
+                        class="font-label-bold text-[14px] font-bold text-industrial-black hover:text-industrial-red uppercase rounded-none">DELETE</button>
+                </div>
+            </div>
+            <!-- Row Item: SIDES -->
+            <div
+                class="flex items-center px-md py-md border-b-[1px] border-industrial-black hover:bg-surface-container-low transition-colors rounded-none">
+                <div class="cursor-grab p-xs mr-sm text-industrial-black flex items-center justify-center">
+                    <span class="material-symbols-outlined">menu</span>
+                </div>
+                <div class="flex-1">
+                    <div class="font-label-bold text-[14px] font-bold uppercase text-industrial-black">SIDES</div>
+                    <div class="font-label-reg text-[12px] text-outline mt-xs">15 ITEMS</div>
+                </div>
+                <div class="flex gap-md">
+                    <button
+                        class="font-label-bold text-[14px] font-bold text-industrial-black hover:text-industrial-red uppercase rounded-none">RENAME</button>
+                    <button
+                        class="font-label-bold text-[14px] font-bold text-industrial-black hover:text-industrial-red uppercase rounded-none">DELETE</button>
+                </div>
+            </div>
+            <!-- Row Item: DRINKS -->
+            <div
+                class="flex items-center px-md py-md border-b-[1px] border-industrial-black hover:bg-surface-container-low transition-colors rounded-none">
+                <div class="cursor-grab p-xs mr-sm text-industrial-black flex items-center justify-center">
+                    <span class="material-symbols-outlined">menu</span>
+                </div>
+                <div class="flex-1">
+                    <div class="font-label-bold text-[14px] font-bold uppercase text-industrial-black">DRINKS</div>
+                    <div class="font-label-reg text-[12px] text-outline mt-xs">24 ITEMS</div>
+                </div>
+                <div class="flex gap-md">
+                    <button
+                        class="font-label-bold text-[14px] font-bold text-industrial-black hover:text-industrial-red uppercase rounded-none">RENAME</button>
+                    <button
+                        class="font-label-bold text-[14px] font-bold text-industrial-black hover:text-industrial-red uppercase rounded-none">DELETE</button>
+                </div>
+            </div>
+            <!-- Row Item: DEALS -->
+            <div
+                class="flex items-center px-md py-md border-b-[1px] border-industrial-black hover:bg-surface-container-low transition-colors rounded-none">
+                <div class="cursor-grab p-xs mr-sm text-industrial-black flex items-center justify-center">
+                    <span class="material-symbols-outlined">menu</span>
+                </div>
+                <div class="flex-1">
+                    <div class="font-label-bold text-[14px] font-bold uppercase text-industrial-black">DEALS</div>
+                    <div class="font-label-reg text-[12px] text-outline mt-xs">3 ITEMS</div>
+                </div>
+                <div class="flex gap-md">
+                    <button
+                        class="font-label-bold text-[14px] font-bold text-industrial-black hover:text-industrial-red uppercase rounded-none">RENAME</button>
+                    <button
+                        class="font-label-bold text-[14px] font-bold text-industrial-black hover:text-industrial-red uppercase rounded-none">DELETE</button>
+                </div>
+            </div>
+        </div>
+        <!-- Footer -->
+        <div class="p-lg bg-white border-t-[2px] border-industrial-black flex justify-center items-center rounded-none">
+            <span class="font-label-reg text-[12px] text-outline uppercase tracking-[0.2em]">CHANGES SAVE
+                AUTOMATICALLY</span>
+        </div>
+    </div>
+    <script>
+        function closePanel() {
+            const panel = document.getElementById('side-panel');
+            const overlay = document.getElementById('overlay');
+            panel.style.transform = 'translateX(100%)';
+            panel.style.transition = 'transform 0.3s ease-in-out';
+            overlay.style.opacity = '0';
+            overlay.style.transition = 'opacity 0.3s ease-in-out';
+            setTimeout(() => {
+                overlay.style.display = 'none';
+                panel.style.display = 'none';
+            }, 300);
+        }
+    </script>
+</body>
+
+</html>

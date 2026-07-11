@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Add/Edit Item - Kitchen OS</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#f1f1f1",
+                        "outline-variant": "#c4c7c7",
+                        "error": "#ba1a1a",
+                        "surface-dim": "#dadada",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#858383",
+                        "surface-container-highest": "#e2e2e2",
+                        "primary-fixed-dim": "#c9c6c5",
+                        "secondary-fixed": "#e2e2e2",
+                        "on-tertiary-container": "#f83900",
+                        "secondary": "#5d5f5f",
+                        "on-surface-variant": "#444748",
+                        "on-secondary-fixed-variant": "#454747",
+                        "on-background": "#1a1c1c",
+                        "on-tertiary-fixed": "#3d0700",
+                        "surface-container-high": "#e8e8e8",
+                        "on-primary-fixed": "#1c1b1b",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1a1c1c",
+                        "on-primary-fixed-variant": "#474646",
+                        "tertiary-fixed": "#ffdad2",
+                        "surface-variant": "#e2e2e2",
+                        "primary-container": "#1c1b1b",
+                        "on-secondary-container": "#616363",
+                        "inverse-surface": "#2f3131",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "outline": "#747878",
+                        "surface-container": "#eeeeee",
+                        "surface-container-low": "#f3f3f3",
+                        "primary": "#000000",
+                        "tertiary-fixed-dim": "#ffb4a2",
+                        "surface": "#f9f9f9",
+                        "surface-bright": "#f9f9f9",
+                        "surface-tint": "#5f5e5e",
+                        "tertiary-container": "#3d0700",
+                        "error-container": "#ffdad6",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#000000",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "on-error-container": "#93000a",
+                        "on-secondary": "#ffffff",
+                        "on-error": "#ffffff",
+                        "inverse-primary": "#c9c6c5",
+                        "on-tertiary-fixed-variant": "#8a1c00",
+                        "primary-fixed": "#e5e2e1",
+                        "secondary-container": "#dfe0e0",
+                        "background": "#f9f9f9"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "0px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "md": "16px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "gutter": "2px",
+                        "lg": "24px",
+                        "edge-margin": "16px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "display-price": ["Inter"],
+                        "button-text": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-reg": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-price": ["48px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "button-text": ["16px", { "lineHeight": "16px", "fontWeight": "700" }],
+                        "headline-md": ["20px", { "lineHeight": "24px", "fontWeight": "700" }],
+                        "label-reg": ["14px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "label-bold": ["14px", { "lineHeight": "16px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Strict industrial brutalism reset */
+        * {
+            border-radius: 0 !important;
+            box-shadow: none !important;
+        }
+
+        /* Custom input styles for brutalist look */
+        .brutalist-input {
+            border: 2px solid #000000;
+            background-color: #ffffff;
+            color: #000000;
+            transition: none;
+        }
+
+        .brutalist-input:focus {
+            outline: none;
+            border-width: 4px;
+            padding-left: calc(0.75rem - 2px);
+            /* adjust padding to prevent layout shift */
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-left: 2px solid #000;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #000;
+        }
+    </style>
+</head>
+
+<body class="bg-background text-on-background font-body-md h-screen w-screen overflow-hidden flex flex-col relative">
+    <!-- Background Layer: Menu Overview Screen (Dimmed) -->
+    <div class="absolute inset-0 z-0 opacity-40 bg-surface">
+        <div class="w-full h-full bg-cover bg-center"
+            data-alt="A blurred, high-contrast industrial point-of-sale interface showing a grid of menu items in stark black and white, viewed from a distance in a bustling restaurant kitchen environment. Bright overhead lighting."
+            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCrniZaJHu-UM9iDmWSmX9Y6TjD2vsGrf3yWU_NheYSnvUQ0GQ1LpAGXlCyUzuGXYZTXx_50VJ1IMQsmEFG8Ww41LO5sGT4I3fgJjghUW-is2xrsxA4b9wpABcmT8od-OmCaqGXVRCGAawfS8ajkSYYKnau_7lKowEqfKZWzgEl-EKjyYx_56HB5SFoinSrgDZ2uldR_HGiY5-MaBegM6nVWTwm585N9WK4nTdy6DNqX3vgZUsiAipE')">
+        </div>
+    </div>
+    <!-- Overlay Layer -->
+    <div class="absolute inset-0 z-10 bg-[#000000] opacity-60"></div>
+    <!-- Modal Container -->
+    <div class="absolute inset-0 z-20 flex items-center justify-center p-md pointer-events-none">
+        <!-- The Modal -->
+        <div
+            class="w-full max-w-2xl bg-surface-container-lowest border-[2px] border-primary flex flex-col pointer-events-auto">
+            <!-- Modal Header -->
+            <div
+                class="bg-primary text-on-primary flex justify-between items-center px-md py-sm border-b-[2px] border-primary">
+                <h2 class="font-headline-md text-headline-md uppercase tracking-tighter">ADD ITEM</h2>
+                <button
+                    class="text-on-primary hover:text-on-tertiary-container focus:outline-none flex items-center justify-center h-8 w-8">
+                    <span class="material-symbols-outlined" style="font-size: 24px;">close</span>
+                </button>
+            </div>
+            <!-- Form Body -->
+            <div class="p-md flex flex-col gap-sm overflow-y-auto max-h-[716px]">
+                <!-- Row 1: Code & Name -->
+                <div class="flex flex-row gap-gutter w-full">
+                    <div class="w-1/4 flex flex-col">
+                        <label class="font-label-bold text-label-bold text-primary mb-xs uppercase">Item Code</label>
+                        <input class="brutalist-input w-full p-2 font-mono font-bold text-body-md"
+                            placeholder="e.g. A01" type="text" />
+                    </div>
+                    <div class="w-3/4 flex flex-col">
+                        <label class="font-label-bold text-label-bold text-primary mb-xs uppercase">Item Name</label>
+                        <input class="brutalist-input w-full p-2 font-body-md text-body-md"
+                            placeholder="Enter item name" type="text" />
+                    </div>
+                </div>
+                <!-- Row 2: Category & Price -->
+                <div class="flex flex-row gap-gutter w-full">
+                    <div class="w-1/2 flex flex-col">
+                        <label class="font-label-bold text-label-bold text-primary mb-xs uppercase">Category</label>
+                        <div class="relative w-full">
+                            <select class="brutalist-input w-full p-2 font-body-md text-body-md appearance-none pr-8">
+                                <option>APPETIZERS</option>
+                                <option>MAINS</option>
+                                <option>DESSERTS</option>
+                                <option>BEVERAGES</option>
+                                <option>SIDES</option>
+                            </select>
+                            <div
+                                class="absolute inset-y-0 right-0 flex items-center px-2 pointer-events-none text-primary">
+                                <span class="material-symbols-outlined">arrow_drop_down</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="w-1/2 flex flex-col">
+                        <label class="font-label-bold text-label-bold text-primary mb-xs uppercase">Price</label>
+                        <div class="relative w-full">
+                            <span
+                                class="absolute inset-y-0 left-0 flex items-center pl-3 font-bold text-primary">$</span>
+                            <input class="brutalist-input w-full p-2 pl-8 font-bold text-body-md text-right"
+                                placeholder="0.00" step="0.01" type="number" />
+                        </div>
+                    </div>
+                </div>
+                <!-- Row 3: Description -->
+                <div class="flex flex-col w-full">
+                    <label class="font-label-bold text-label-bold text-primary mb-xs uppercase">Short description
+                        (optional)</label>
+                    <textarea class="brutalist-input w-full p-2 font-body-md text-body-md resize-none"
+                        placeholder="Enter ingredients or preparation details..." rows="3"></textarea>
+                </div>
+                <!-- Row 4: Image Upload -->
+                <div class="flex flex-col w-full mt-sm">
+                    <label class="font-label-bold text-label-bold text-primary mb-xs uppercase">Add Image
+                        (optional)</label>
+                    <div
+                        class="w-full border-2 border-dashed border-primary bg-surface p-xl flex flex-col items-center justify-center cursor-pointer hover:bg-surface-dim transition-none">
+                        <span class="material-symbols-outlined text-primary mb-sm" style="font-size: 32px;">image</span>
+                        <span class="font-label-bold text-label-bold text-primary uppercase">Click to upload</span>
+                    </div>
+                </div>
+                <!-- Row 5: Availability Toggle -->
+                <div
+                    class="flex flex-row justify-between items-center w-full mt-md pt-sm border-t-[2px] border-primary">
+                    <label class="font-headline-md text-headline-md text-primary uppercase">Available for Order</label>
+                    <!-- Brutalist Toggle Switch -->
+                    <label class="relative inline-flex items-center cursor-pointer">
+                        <input checked="" class="sr-only peer" type="checkbox" value="" />
+                        <div
+                            class="w-16 h-8 bg-surface-dim border-[2px] border-primary peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-primary peer-checked:after:translate-x-full peer-checked:bg-[#FF3B00] after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-primary after:border-[2px] after:border-primary after:h-6 after:w-7 after:transition-none">
+                        </div>
+                    </label>
+                </div>
+            </div>
+            <!-- Modal Footer -->
+            <div class="bg-surface flex justify-between items-center p-md border-t-[2px] border-primary gap-gutter">
+                <button
+                    class="w-1/2 border-[2px] border-primary bg-surface-container-lowest text-primary font-button-text text-button-text uppercase py-3 px-4 hover:bg-surface-dim active:bg-primary active:text-on-primary transition-none">
+                    CANCEL
+                </button>
+                <button
+                    class="w-1/2 border-[2px] border-[#FF3B00] bg-[#FF3B00] text-on-primary font-button-text text-button-text uppercase py-3 px-4 hover:bg-on-tertiary-container active:bg-primary active:border-primary transition-none">
+                    SAVE ITEM
+                </button>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

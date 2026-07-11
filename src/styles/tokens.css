@@ -1,0 +1,72 @@
+/* ============================================================
+   RAPID ORDER POS — Design Tokens
+   Single source of truth for all visual decisions.
+   To change any style system-wide: edit ONE variable here.
+   ============================================================ */
+:root {
+  /* ── Font Family ───────────────────────────────────────── */
+  --font-family-base: 'Inter', system-ui, sans-serif;
+
+  /* ── Font Sizes ────────────────────────────────────────── */
+  --font-size-xs:    12px;   /* chips, meta labels          */
+  --font-size-sm:    14px;   /* label-reg / label-bold      */
+  --font-size-base:  16px;   /* body-md, button-text        */
+  --font-size-lg:    18px;   /* body-lg                     */
+  --font-size-xl:    20px;   /* headline-md                 */
+  --font-size-2xl:   24px;   /* headline-lg                 */
+  --font-size-price: 48px;   /* display-price (totals)      */
+
+  /* ── Font Weights ──────────────────────────────────────── */
+  --font-weight-regular: 400;
+  --font-weight-bold:    700;
+
+  /* ── Line Heights ──────────────────────────────────────── */
+  --line-height-tight:   16px;
+  --line-height-normal:  20px;
+  --line-height-relaxed: 24px;
+  --line-height-loose:   32px;
+  --line-height-price:   48px;
+
+  /* ── Letter Spacing ────────────────────────────────────── */
+  --letter-spacing-price: -0.02em;
+
+  /* ── Spacing Scale ─────────────────────────────────────── */
+  --spacing-xs:     4px;
+  --spacing-sm:     8px;
+  --spacing-md:     16px;
+  --spacing-lg:     24px;
+  --spacing-xl:     32px;
+  --spacing-gutter: 2px;    /* between grid cells          */
+  --spacing-edge:   16px;   /* page edge margin            */
+
+  /* ── Borders ───────────────────────────────────────────── */
+  --border-width:         2px;   /* structural dividers     */
+  --border-width-focus:   4px;   /* focused inputs          */
+  --border-radius:        0px;   /* Industrial: all sharp   */
+
+  /* ── Colors ─────────────────────────────────────────────
+     Defined here as fallbacks; Tailwind palette is primary.
+     Useful for non-Tailwind contexts (e.g. SVG, canvas).  */
+  --color-primary:    #000000;   /* pure black               */
+  --color-surface:    #f9f9f9;   /* off-white surface        */
+  --color-accent:     #ff3b00;   /* orange-red CTA           */
+  --color-neutral:    #eeeeee;   /* neutral gray / border    */
+  --color-on-primary: #ffffff;   /* text on black            */
+
+  /* ── Transitions ───────────────────────────────────────── */
+  --transition-fast:   100ms ease;
+  --transition-normal: 200ms ease;
+
+  /* ── Z-Index Scale ─────────────────────────────────────── */
+  --z-base:    0;
+  --z-overlay: 100;
+  --z-modal:   200;
+  --z-sticky:  300;
+  --z-toast:   400;
+}
+
+/* ── Future: Theme Overrides ─────────────────────────────────
+   Example: dark mode or rounded variant — zero component changes
+   [data-theme="rounded"] { --border-radius: 8px; }
+   [data-theme="dark"]    { --color-surface: #1a1a1a; --color-primary: #ffffff; }
+   ─────────────────────────────────────────────────────────── */

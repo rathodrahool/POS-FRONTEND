@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>RAPID-POS | Order Taking</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "on-primary-container": "#858383",
+                        "surface-container-highest": "#e2e2e2",
+                        "primary-fixed-dim": "#c9c6c5",
+                        "secondary-fixed": "#e2e2e2",
+                        "inverse-on-surface": "#f1f1f1",
+                        "error": "#ba1a1a",
+                        "outline-variant": "#c4c7c7",
+                        "surface-dim": "#dadada",
+                        "on-primary-fixed-variant": "#474646",
+                        "tertiary-fixed": "#ffdad2",
+                        "surface-variant": "#e2e2e2",
+                        "primary-container": "#1c1b1b",
+                        "on-secondary-container": "#616363",
+                        "inverse-surface": "#2f3131",
+                        "on-tertiary-container": "#f83900",
+                        "on-background": "#1a1c1c",
+                        "on-secondary-fixed-variant": "#454747",
+                        "on-surface-variant": "#444748",
+                        "secondary": "#5d5f5f",
+                        "on-tertiary-fixed": "#3d0700",
+                        "on-primary-fixed": "#1c1b1b",
+                        "surface-container-high": "#e8e8e8",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#1a1c1c",
+                        "surface": "#f9f9f9",
+                        "surface-bright": "#f9f9f9",
+                        "surface-tint": "#5f5e5e",
+                        "tertiary-container": "#3d0700",
+                        "error-container": "#ffdad6",
+                        "outline": "#747878",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "surface-container": "#eeeeee",
+                        "primary": "#000000",
+                        "surface-container-low": "#f3f3f3",
+                        "tertiary-fixed-dim": "#ffb4a2",
+                        "secondary-container": "#dfe0e0",
+                        "background": "#f9f9f9",
+                        "on-primary": "#ffffff",
+                        "tertiary": "#000000",
+                        "on-error-container": "#93000a",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "on-secondary": "#ffffff",
+                        "inverse-primary": "#c9c6c5",
+                        "on-error": "#ffffff",
+                        "on-tertiary-fixed-variant": "#8a1c00",
+                        "primary-fixed": "#e5e2e1"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px",
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "0px"
+                    },
+                    "spacing": {
+                        "sm": "8px",
+                        "xs": "4px",
+                        "xl": "32px",
+                        "md": "16px",
+                        "lg": "24px",
+                        "gutter": "2px",
+                        "base": "4px",
+                        "edge-margin": "16px"
+                    },
+                    "fontFamily": {
+                        "display-price": ["Inter"],
+                        "button-text": ["Inter"],
+                        "label-reg": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "body-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "display-price": ["48px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "button-text": ["16px", { "lineHeight": "16px", "fontWeight": "700" }],
+                        "label-reg": ["14px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "label-bold": ["14px", { "lineHeight": "16px", "fontWeight": "700" }],
+                        "headline-md": ["20px", { "lineHeight": "24px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Force sharp corners on inputs as standard Tailwind forms plugin sometimes overrides */
+        input[type="text"],
+        input[type="number"],
+        textarea {
+            border-radius: 0 !important;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-surface-container-highest min-h-screen font-body-md text-primary overflow-x-hidden selection:bg-primary selection:text-on-primary">
+    <!-- TopAppBar -->
+    <header
+        class="bg-primary flex justify-between items-center w-full px-md h-16 border-b-2 border-primary fixed top-0 z-50 transition-none">
+        <div class="flex items-center gap-lg h-full">
+            <span class="font-headline-lg text-headline-lg text-on-tertiary-container tracking-tight">RAPID-POS</span>
+            <nav class="flex items-stretch h-full gap-gutter bg-primary">
+                <a class="bg-on-tertiary-container text-on-tertiary font-bold px-4 py-2 hover:bg-on-primary-container hover:text-primary-container flex items-center justify-center border-2 border-transparent"
+                    href="#">DINE-IN</a>
+                <a class="text-on-primary font-bold px-4 py-2 hover:bg-on-primary-container hover:text-primary-container flex items-center justify-center border-2 border-on-primary"
+                    href="#">TAKEAWAY</a>
+                <a class="text-on-primary font-bold px-4 py-2 hover:bg-on-primary-container hover:text-primary-container flex items-center justify-center border-2 border-on-primary"
+                    href="#">DELIVERY</a>
+            </nav>
+        </div>
+        <div class="flex items-center gap-md">
+            <input
+                class="h-10 w-32 px-sm border-2 border-surface-container-lowest bg-surface-container-lowest text-primary font-label-bold focus:outline-none focus:border-on-tertiary-container placeholder:text-outline"
+                placeholder="Table No." type="text" />
+            <button
+                class="h-10 w-10 flex items-center justify-center text-on-primary hover:bg-on-primary-container hover:text-primary-container transition-none border-2 border-transparent">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+            </button>
+            <button
+                class="h-10 w-10 flex items-center justify-center text-on-primary hover:bg-on-primary-container hover:text-primary-container transition-none border-2 border-transparent">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+            </button>
+        </div>
+    </header>
+    <!-- Main Workspace -->
+    <main class="pt-[80px] pb-[104px] px-md flex flex-col gap-sm max-w-[1920px] mx-auto h-screen">
+        <!-- Primary Input Zone -->
+        <section class="w-full flex flex-col gap-xs flex-shrink-0">
+            <div class="relative w-full">
+                <input
+                    class="w-full h-16 px-md font-headline-md text-headline-md border-2 border-primary bg-surface-container-lowest text-primary focus:outline-none focus:border-4 focus:border-primary placeholder:text-outline"
+                    placeholder="Enter Item Code" type="text" />
+                <span
+                    class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-primary text-[32px]">keyboard</span>
+            </div>
+            <a class="font-label-bold text-label-bold text-primary underline hover:bg-primary hover:text-on-primary w-max px-1 py-0.5 transition-none"
+                href="#">Browse Menu Instead</a>
+        </section>
+        <!-- Content Split 60/40 -->
+        <section class="flex flex-col md:flex-row gap-gutter flex-1 min-h-0 bg-primary border-2 border-primary">
+            <!-- LEFT: Running Order List (60%) -->
+            <div class="w-full md:w-[60%] flex flex-col bg-surface-container-lowest h-full overflow-hidden">
+                <!-- Header -->
+                <div
+                    class="flex items-center px-sm py-xs border-b-2 border-primary bg-primary text-on-primary font-label-bold">
+                    <div class="w-8 text-center">#</div>
+                    <div class="flex-1 px-sm">ITEM</div>
+                    <div class="w-32 text-center">QTY</div>
+                    <div class="w-24 text-right px-sm">PRICE</div>
+                    <div class="w-12"></div>
+                </div>
+                <!-- List -->
+                <div class="flex-1 overflow-y-auto">
+                    <!-- Row 1 -->
+                    <div
+                        class="flex items-stretch border-b-[1px] border-primary bg-surface-container-lowest min-h-[64px]">
+                        <div class="w-8 flex items-center justify-center font-label-reg border-r-[1px] border-primary">1
+                        </div>
+                        <div class="flex-1 px-sm flex flex-col justify-center border-r-[1px] border-primary">
+                            <span class="font-label-bold text-label-bold">BEEF BURGER DOUBLE</span>
+                            <span class="font-label-reg text-label-reg text-on-surface-variant">+ No Pickles, Extra
+                                Sauce</span>
+                        </div>
+                        <div class="w-32 flex items-center justify-center p-xs border-r-[1px] border-primary">
+                            <div class="flex w-full h-10 border-2 border-primary">
+                                <button
+                                    class="w-8 bg-primary text-on-primary flex items-center justify-center font-button-text active:bg-on-tertiary-container">-</button>
+                                <div
+                                    class="flex-1 bg-surface-container-lowest flex items-center justify-center font-label-bold">
+                                    2</div>
+                                <button
+                                    class="w-8 bg-primary text-on-primary flex items-center justify-center font-button-text active:bg-on-tertiary-container">+</button>
+                            </div>
+                        </div>
+                        <div
+                            class="w-24 flex items-center justify-end px-sm font-label-bold border-r-[1px] border-primary">
+                            $18.50</div>
+                        <button
+                            class="w-12 flex items-center justify-center text-primary hover:bg-error hover:text-on-error transition-none">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                    </div>
+                    <!-- Row 2 -->
+                    <div class="flex items-stretch border-b-[1px] border-primary bg-surface-container-low min-h-[64px]">
+                        <div class="w-8 flex items-center justify-center font-label-reg border-r-[1px] border-primary">2
+                        </div>
+                        <div class="flex-1 px-sm flex flex-col justify-center border-r-[1px] border-primary">
+                            <span class="font-label-bold text-label-bold">LARGE FRIES</span>
+                        </div>
+                        <div class="w-32 flex items-center justify-center p-xs border-r-[1px] border-primary">
+                            <div class="flex w-full h-10 border-2 border-primary">
+                                <button
+                                    class="w-8 bg-primary text-on-primary flex items-center justify-center font-button-text active:bg-on-tertiary-container">-</button>
+                                <div
+                                    class="flex-1 bg-surface-container-lowest flex items-center justify-center font-label-bold">
+                                    1</div>
+                                <button
+                                    class="w-8 bg-primary text-on-primary flex items-center justify-center font-button-text active:bg-on-tertiary-container">+</button>
+                            </div>
+                        </div>
+                        <div
+                            class="w-24 flex items-center justify-end px-sm font-label-bold border-r-[1px] border-primary">
+                            $5.00</div>
+                        <button
+                            class="w-12 flex items-center justify-center text-primary hover:bg-error hover:text-on-error transition-none">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- RIGHT: Order Summary Panel (40%) -->
+            <div class="w-full md:w-[40%] bg-surface-container-lowest flex flex-col h-full justify-between p-sm">
+                <div class="flex flex-col gap-sm">
+                    <div class="border-2 border-primary p-xs">
+                        <div class="flex justify-between items-center py-xs border-b-[1px] border-outline-variant">
+                            <span class="font-label-reg">Subtotal</span>
+                            <span class="font-label-bold">$23.50</span>
+                        </div>
+                        <div class="flex justify-between items-center py-xs border-b-[1px] border-outline-variant">
+                            <span class="font-label-reg">Tax (8%)</span>
+                            <span class="font-label-bold">$1.88</span>
+                        </div>
+                        <div class="flex justify-between items-end pt-sm pb-xs">
+                            <span class="font-headline-md text-headline-md">TOTAL</span>
+                            <span class="font-display-price text-display-price text-on-tertiary-container">$25.38</span>
+                        </div>
+                    </div>
+                    <textarea
+                        class="w-full h-32 border-2 border-primary bg-surface p-sm font-body-md text-primary focus:outline-none focus:border-4 focus:border-primary resize-none placeholder:text-outline"
+                        placeholder="Add note (e.g. no onions, allergic to peanuts)"></textarea>
+                </div>
+                <!-- Quick actions within summary panel if needed, but keeping it sparse as requested -->
+                <div class="grid grid-cols-2 gap-gutter bg-primary p-gutter">
+                    <button
+                        class="bg-surface-container-lowest border-2 border-primary h-12 font-button-text text-button-text hover:bg-primary hover:text-on-primary active:bg-on-tertiary-container transition-none">PRINT
+                        BILL</button>
+                    <button
+                        class="bg-surface-container-lowest border-2 border-primary h-12 font-button-text text-button-text hover:bg-primary hover:text-on-primary active:bg-on-tertiary-container transition-none">CUSTOMER
+                        INFO</button>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- BottomNavBar -->
+    <nav
+        class="fixed bottom-0 left-0 w-full z-50 flex h-20 items-stretch border-t-4 border-primary bg-surface gap-gutter">
+        <button
+            class="flex flex-col items-center justify-center bg-primary text-on-primary h-full w-full hover:bg-secondary-container hover:text-on-secondary-container active:invert transition-none">
+            <span class="material-symbols-outlined mb-1">cancel</span>
+            <span class="font-button-text text-button-text tracking-wider">VOID</span>
+        </button>
+        <button
+            class="flex flex-col items-center justify-center bg-primary text-on-primary h-full w-full hover:bg-secondary-container hover:text-on-secondary-container active:invert transition-none">
+            <span class="material-symbols-outlined mb-1">sell</span>
+            <span class="font-button-text text-button-text tracking-wider">DISCOUNT</span>
+        </button>
+        <button
+            class="flex flex-col items-center justify-center bg-primary text-on-primary h-full w-full hover:bg-secondary-container hover:text-on-secondary-container active:invert transition-none">
+            <span class="material-symbols-outlined mb-1">call_split</span>
+            <span class="font-button-text text-button-text tracking-wider">SPLIT</span>
+        </button>
+        <button
+            class="flex flex-col items-center justify-center bg-on-tertiary-container text-on-tertiary h-full w-full hover:bg-secondary-container hover:text-on-secondary-container active:invert transition-none">
+            <span class="material-symbols-outlined mb-1 text-[28px]">restaurant</span>
+            <span class="font-button-text text-button-text tracking-wider">SEND TO KITCHEN</span>
+        </button>
+    </nav>
+</body>
+
+</html>

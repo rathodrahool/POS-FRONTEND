@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Sales Overview</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary-fixed": "#3d0700",
+                        "on-secondary-fixed-variant": "#454747",
+                        "surface-tint": "#5f5e5e",
+                        "tertiary-fixed-dim": "#ffb4a2",
+                        "on-tertiary-fixed-variant": "#8a1c00",
+                        "on-primary-fixed-variant": "#474646",
+                        "error": "#ba1a1a",
+                        "primary-fixed": "#e5e2e1",
+                        "surface-container-high": "#e8e8e8",
+                        "primary-container": "#1c1b1b",
+                        "inverse-on-surface": "#f1f1f1",
+                        "surface": "#f9f9f9",
+                        "primary": "#000000",
+                        "tertiary-fixed": "#ffdad2",
+                        "surface-variant": "#e2e2e2",
+                        "surface-dim": "#dadada",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed": "#e2e2e2",
+                        "background": "#f9f9f9",
+                        "on-tertiary-container": "#f83900", // Using this for the orange-red #FF3B00 equivalent in theme
+                        "surface-container": "#eeeeee",
+                        "on-primary-container": "#858383",
+                        "inverse-primary": "#c9c6c5",
+                        "surface-container-low": "#f3f3f3",
+                        "surface-bright": "#f9f9f9",
+                        "secondary-container": "#dfe0e0",
+                        "secondary": "#5d5f5f",
+                        "outline": "#747878",
+                        "on-primary": "#ffffff",
+                        "outline-variant": "#c4c7c7",
+                        "error-container": "#ffdad6",
+                        "on-surface": "#1a1c1c",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "on-secondary-container": "#616363",
+                        "inverse-surface": "#2f3131",
+                        "primary-fixed-dim": "#c9c6c5",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "on-primary-fixed": "#1c1b1b",
+                        "tertiary-container": "#3d0700",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "on-surface-variant": "#444748",
+                        "on-background": "#1a1c1c",
+                        "tertiary": "#000000",
+                        "on-error": "#ffffff",
+                        "surface-container-highest": "#e2e2e2"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0px", // Forced to 0 for Brutalist style
+                        "lg": "0px",
+                        "xl": "0px",
+                        "full": "0px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "edge-margin": "16px",
+                        "lg": "24px",
+                        "sm": "8px",
+                        "xs": "4px",
+                        "md": "16px",
+                        "gutter": "2px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "display-price": ["Inter"],
+                        "label-reg": ["Inter"],
+                        "button-text": ["Inter"],
+                        "label-bold": ["Inter"],
+                        "headline-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["18px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "body-md": ["16px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "display-price": ["48px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "label-reg": ["14px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "button-text": ["16px", { "lineHeight": "16px", "fontWeight": "700" }],
+                        "label-bold": ["14px", { "lineHeight": "16px", "fontWeight": "700" }],
+                        "headline-md": ["20px", { "lineHeight": "24px", "fontWeight": "700" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        /* Custom 2px border utility for brutalist styling */
+        .border-brutal {
+            border-width: 2px;
+        }
+
+        .border-t-brutal {
+            border-top-width: 2px;
+        }
+
+        .border-b-brutal {
+            border-bottom-width: 2px;
+        }
+
+        .border-l-brutal {
+            border-left-width: 2px;
+        }
+
+        .border-r-brutal {
+            border-right-width: 2px;
+        }
+
+        /* Thin 1px for lists as requested */
+        .border-thin {
+            border-width: 1px;
+        }
+
+        .border-b-thin {
+            border-bottom-width: 1px;
+        }
+
+        /* Hide scrollbar for cleaner industrial look but keep functionality */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-surface-container-lowest text-on-surface font-body-md h-screen flex flex-col overflow-hidden m-0 p-0 antialiased selection:bg-primary selection:text-on-primary">
+    <!-- TOP BAR (From JSON with overrides for specific prompt requirements) -->
+    <header
+        class="bg-primary dark:bg-primary text-on-primary dark:text-on-primary font-headline-lg text-headline-lg fixed top-0 w-full border-b-brutal border-primary flat no shadows flex justify-between items-center h-16 px-edge-margin w-full z-50">
+        <div class="font-headline-lg text-headline-lg text-on-primary flex items-center gap-2 tracking-tight">
+            SALES
+        </div>
+        <button
+            class="font-button-text text-button-text text-on-primary border-brutal border-on-primary px-4 py-2 hover:bg-on-primary hover:text-primary active:scale-100 transition-none uppercase tracking-widest">
+            BACK TO TABLES
+        </button>
+    </header>
+    <!-- MAIN CONTENT AREA -->
+    <main class="flex-1 mt-16 mb-20 flex flex-col w-full h-full overflow-hidden">
+        <!-- DATE TOGGLE ROW (Adapted from SideNavBar JSON labels but styled for horizontal top placement) -->
+        <div class="w-full flex border-b-brutal border-primary bg-surface-container-lowest shrink-0">
+            <button
+                class="flex-1 py-4 text-center border-r-brutal border-primary font-button-text text-button-text bg-on-tertiary-container text-on-primary transition-none active:scale-100 uppercase tracking-wider flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calendar_today</span>
+                Today
+            </button>
+            <button
+                class="flex-1 py-4 text-center border-r-brutal border-primary font-button-text text-button-text bg-surface-container-lowest text-primary hover:bg-primary hover:text-on-primary transition-none active:scale-100 uppercase tracking-wider flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined">date_range</span>
+                This Week
+            </button>
+            <button
+                class="flex-1 py-4 text-center font-button-text text-button-text bg-surface-container-lowest text-primary hover:bg-primary hover:text-on-primary transition-none active:scale-100 uppercase tracking-wider flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined">event</span>
+                Pick a Date
+            </button>
+        </div>
+        <!-- ORDER CARD LIST (Scrollable Main Area) -->
+        <div class="flex-1 overflow-y-auto w-full p-4 space-y-4 bg-surface-container-low no-scrollbar pb-20">
+            <!-- Card 1 -->
+            <article
+                class="bg-surface-container-lowest border-brutal border-primary w-full flex flex-col hover:border-4 hover:border-primary transition-all duration-75">
+                <!-- Header -->
+                <div
+                    class="border-b-brutal border-primary bg-surface-container-highest p-3 flex justify-between items-center">
+                    <div class="flex items-center gap-4">
+                        <span class="font-headline-md text-headline-md text-primary">#128</span>
+                        <span
+                            class="font-label-bold text-label-bold text-on-surface-variant bg-surface-variant px-2 py-1 border-brutal border-primary">Table
+                            7</span>
+                    </div>
+                    <span class="font-label-reg text-label-reg text-on-surface-variant">1:45 PM</span>
+                </div>
+                <!-- Itemized List -->
+                <div class="flex flex-col w-full p-3 font-body-md text-body-md text-on-surface">
+                    <div class="flex justify-between py-2 border-b-thin border-primary border-opacity-30">
+                        <span>2x Margherita Pizza</span>
+                        <span class="font-label-bold text-label-bold">$28.00</span>
+                    </div>
+                    <div
+                        class="flex justify-between py-2 border-b-thin border-primary border-opacity-30 bg-surface-container-low">
+                        <span>1x Garlic Bread</span>
+                        <span class="font-label-bold text-label-bold">$6.50</span>
+                    </div>
+                    <div class="flex justify-between py-2 border-b-thin border-primary border-opacity-30">
+                        <span>3x Craft Beer (IPA)</span>
+                        <span class="font-label-bold text-label-bold">$21.00</span>
+                    </div>
+                    <div
+                        class="flex justify-between py-2 border-b-thin border-primary border-opacity-30 bg-surface-container-low text-on-tertiary-container">
+                        <span>Discount (Promo)</span>
+                        <span class="font-label-bold text-label-bold">-$5.00</span>
+                    </div>
+                </div>
+                <!-- Footer -->
+                <div
+                    class="border-t-brutal border-primary p-4 bg-surface-container-lowest flex justify-between items-center">
+                    <span class="font-button-text text-button-text text-primary uppercase">Total</span>
+                    <span
+                        class="font-headline-lg text-headline-lg text-on-tertiary-container tracking-tighter">$50.50</span>
+                </div>
+            </article>
+            <!-- Card 2 -->
+            <article
+                class="bg-surface-container-lowest border-brutal border-primary w-full flex flex-col hover:border-4 hover:border-primary transition-all duration-75">
+                <!-- Header -->
+                <div
+                    class="border-b-brutal border-primary bg-surface-container-highest p-3 flex justify-between items-center">
+                    <div class="flex items-center gap-4">
+                        <span class="font-headline-md text-headline-md text-primary">#127</span>
+                        <span
+                            class="font-label-bold text-label-bold text-on-surface-variant bg-surface-variant px-2 py-1 border-brutal border-primary">Takeaway</span>
+                    </div>
+                    <span class="font-label-reg text-label-reg text-on-surface-variant">1:15 PM</span>
+                </div>
+                <!-- Itemized List -->
+                <div class="flex flex-col w-full p-3 font-body-md text-body-md text-on-surface">
+                    <div class="flex justify-between py-2 border-b-thin border-primary border-opacity-30">
+                        <span>1x Pepperoni Pizza</span>
+                        <span class="font-label-bold text-label-bold">$16.00</span>
+                    </div>
+                    <div
+                        class="flex justify-between py-2 border-b-thin border-primary border-opacity-30 bg-surface-container-low">
+                        <span>1x Cola (Can)</span>
+                        <span class="font-label-bold text-label-bold">$2.50</span>
+                    </div>
+                </div>
+                <!-- Footer -->
+                <div
+                    class="border-t-brutal border-primary p-4 bg-surface-container-lowest flex justify-between items-center">
+                    <span class="font-button-text text-button-text text-primary uppercase">Total</span>
+                    <span
+                        class="font-headline-lg text-headline-lg text-on-tertiary-container tracking-tighter">$18.50</span>
+                </div>
+            </article>
+            <!-- Card 3 -->
+            <article
+                class="bg-surface-container-lowest border-brutal border-primary w-full flex flex-col hover:border-4 hover:border-primary transition-all duration-75">
+                <!-- Header -->
+                <div
+                    class="border-b-brutal border-primary bg-surface-container-highest p-3 flex justify-between items-center">
+                    <div class="flex items-center gap-4">
+                        <span class="font-headline-md text-headline-md text-primary">#126</span>
+                        <span
+                            class="font-label-bold text-label-bold text-on-surface-variant bg-surface-variant px-2 py-1 border-brutal border-primary">Table
+                            3</span>
+                    </div>
+                    <span class="font-label-reg text-label-reg text-on-surface-variant">12:50 PM</span>
+                </div>
+                <!-- Itemized List -->
+                <div class="flex flex-col w-full p-3 font-body-md text-body-md text-on-surface">
+                    <div class="flex justify-between py-2 border-b-thin border-primary border-opacity-30">
+                        <span>4x Wagyu Burger</span>
+                        <span class="font-label-bold text-label-bold">$72.00</span>
+                    </div>
+                    <div
+                        class="flex justify-between py-2 border-b-thin border-primary border-opacity-30 bg-surface-container-low">
+                        <span>2x Truffle Fries</span>
+                        <span class="font-label-bold text-label-bold">$16.00</span>
+                    </div>
+                    <div class="flex justify-between py-2 border-b-thin border-primary border-opacity-30">
+                        <span>4x Lemonade</span>
+                        <span class="font-label-bold text-label-bold">$12.00</span>
+                    </div>
+                </div>
+                <!-- Footer -->
+                <div
+                    class="border-t-brutal border-primary p-4 bg-surface-container-lowest flex justify-between items-center">
+                    <span class="font-button-text text-button-text text-primary uppercase">Total</span>
+                    <span
+                        class="font-headline-lg text-headline-lg text-on-tertiary-container tracking-tighter">$100.00</span>
+                </div>
+            </article>
+            <!-- Spacer for bottom bar -->
+            <div class="h-8"></div>
+        </div>
+    </main>
+    <!-- GRAND TOTAL ROW (Sticky Bottom) -->
+    <footer
+        class="fixed bottom-0 w-full h-20 bg-primary text-on-primary border-t-brutal border-primary flex justify-between items-center px-6 z-50"
+        style="background-color: #0D0D0D;">
+        <div class="font-headline-lg text-headline-lg text-on-primary tracking-wide uppercase">
+            TODAY'S TOTAL — 3 ORDERS
+        </div>
+        <div class="font-display-price text-display-price text-on-tertiary-container">
+            $169.00
+        </div>
+    </footer>
+</body>
+
+</html>

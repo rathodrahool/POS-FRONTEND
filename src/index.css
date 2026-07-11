@@ -1,1 +1,70 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
 @import "tailwindcss";
+@import "./styles/tokens.css";
+
+@theme {
+  --font-family-sans: var(--font-family-base);
+
+  --font-size-xs:    var(--font-size-xs);
+  --font-size-sm:    var(--font-size-sm);
+  --font-size-base:  var(--font-size-base);
+  --font-size-lg:    var(--font-size-lg);
+  --font-size-xl:    var(--font-size-xl);
+  --font-size-2xl:   var(--font-size-2xl);
+  --font-size-price: var(--font-size-price);
+
+  --spacing-gutter: var(--spacing-gutter);
+  --spacing-edge:   var(--spacing-edge);
+
+  --border-width:       var(--border-width);
+  --border-width-focus: var(--border-width-focus);
+  --border-radius:      var(--border-radius);
+
+  --color-primary:    var(--color-primary);
+  --color-surface:    var(--color-surface);
+  --color-accent:     var(--color-accent);
+  --color-neutral:    var(--color-neutral);
+  --color-on-primary: var(--color-on-primary);
+
+  --transition-fast:   var(--transition-fast);
+  --transition-normal: var(--transition-normal);
+}
+
+/* ── Base Styles ──────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-regular);
+  line-height: var(--line-height-relaxed);
+  background-color: var(--color-neutral);
+  color: var(--color-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Force sharp corners on inputs, selections, and buttons */
+input,
+textarea,
+select,
+button {
+  border-radius: 0px !important;
+}
+
+/* Base focus style */
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none !important;
+  border-color: #000000 !important;
+  box-shadow: none !important;
+}
+
+/* ── Scrollbar ────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--color-neutral); }
+::-webkit-scrollbar-thumb { background: var(--color-primary); }
+

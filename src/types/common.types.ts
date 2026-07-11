@@ -1,29 +1,37 @@
-/**
- * Global shared TypeScript types used across multiple features.
- * Feature-specific types live in features/[feature]/types/
- */
+/** Order type — how the customer is ordering */
+export type OrderType = 'DINE_IN' | 'TAKEAWAY' | 'DELIVERY';
 
-/** Standard API response envelope */
-export interface ApiResponse<T> {
-  data: T
-  message: string
-  success: boolean
+/** Live status of a restaurant table */
+export type TableStatus = 'FREE' | 'OCCUPIED' | 'RESERVED';
+
+/** Payment methods available at checkout */
+export type PaymentMethod = 'CASH' | 'CARD' | 'UPI';
+
+/** Overall status of an order */
+export type OrderStatus =
+  | 'PENDING'
+  | 'IN_KITCHEN'
+  | 'READY'
+  | 'SERVED'
+  | 'BILLED'
+  | 'PAID'
+  | 'CANCELLED';
+
+/** A single line item inside an order */
+export interface OrderLineItem {
+  id: string;
+  productId: string;
+  name: string;
+  quantity: number;
+  unitPrice: number;
+  totalPrice: number;
 }
 
-/** Standard paginated API response */
-export interface PaginatedResponse<T> {
-  data: T[]
-  total: number
-  page: number
-  pageSize: number
-  totalPages: number
-}
-
-/** Generic select option (used for dropdowns, filters, etc.) */
+/** Generic select option (used for dropdowns, filters) */
 export interface SelectOption<T = string> {
-  label: string
-  value: T
+  label: string;
+  value: T;
 }
 
 /** Generic key-value record */
-export type Dictionary<T = unknown> = Record<string, T>
+export type Dictionary<T = unknown> = Record<string, T>;

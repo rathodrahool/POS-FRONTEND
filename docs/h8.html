@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>POS-TERMINAL-V1 - Tables</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&amp;display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-error-container": "#93000a",
+                        "on-primary-fixed": "#1c1b1b",
+                        "surface-variant": "#e2e2e2",
+                        "primary": "#000000",
+                        "surface": "#f9f9f9",
+                        "secondary-fixed": "#e2e2e2",
+                        "error-container": "#ffdad6",
+                        "outline": "#747878",
+                        "on-tertiary-fixed-variant": "#8a1c00",
+                        "surface-dim": "#dadada",
+                        "primary-container": "#1c1b1b",
+                        "inverse-on-surface": "#f1f1f1",
+                        "on-error": "#ffffff",
+                        "surface-tint": "#5f5e5e",
+                        "on-secondary-fixed-variant": "#454747",
+                        "primary-fixed": "#e5e2e1",
+                        "inverse-primary": "#c9c6c5",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#f9f9f9",
+                        "on-primary-fixed-variant": "#474646",
+                        "tertiary": "#000000",
+                        "surface-container-high": "#e8e8e8",
+                        "secondary-fixed-dim": "#c6c6c7",
+                        "on-surface": "#1a1c1c",
+                        "on-primary-container": "#858383",
+                        "outline-variant": "#c4c7c7",
+                        "on-secondary-container": "#616363",
+                        "background": "#f9f9f9",
+                        "on-primary": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container-highest": "#e2e2e2",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb4a2",
+                        "tertiary-fixed": "#ffdad2",
+                        "primary-fixed-dim": "#c9c6c5",
+                        "secondary-container": "#dfe0e0",
+                        "on-secondary-fixed": "#1a1c1c",
+                        "on-background": "#1a1c1c",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container-low": "#f3f3f3",
+                        "on-tertiary-fixed": "#3d0700",
+                        "surface-container": "#eeeeee",
+                        "secondary": "#5d5f5f",
+                        "tertiary-container": "#3d0700",
+                        "on-tertiary-container": "#f83900",
+                        "on-surface-variant": "#444748",
+                        "inverse-surface": "#2f3131"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xs": "4px",
+                        "xl": "32px",
+                        "sm": "8px",
+                        "md": "16px",
+                        "gutter": "2px",
+                        "lg": "24px",
+                        "edge-margin": "16px",
+                        "base": "4px"
+                    },
+                    "fontFamily": {
+                        "label-bold": ["Inter"],
+                        "body-md": ["Inter"],
+                        "display-price": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "headline-md": ["Inter"],
+                        "label-reg": ["Inter"],
+                        "button-text": ["Inter"],
+                        "body-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "label-bold": ["14px", { "lineHeight": "16px", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "20px", "fontWeight": "400" }],
+                        "display-price": ["48px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-lg": ["24px", { "lineHeight": "32px", "fontWeight": "700" }],
+                        "headline-md": ["20px", { "lineHeight": "24px", "fontWeight": "700" }],
+                        "label-reg": ["14px", { "lineHeight": "16px", "fontWeight": "400" }],
+                        "button-text": ["16px", { "lineHeight": "16px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "24px", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Utility for brutalist square corners and borders */
+        .brutalist-border {
+            border: 2px solid #000000;
+            border-radius: 0;
+        }
+
+        .brutalist-border-bottom {
+            border-bottom: 2px solid #000000;
+        }
+
+        .brutalist-border-right {
+            border-right: 2px solid #000000;
+        }
+
+        .brutalist-border-thick {
+            border: 4px solid #000000;
+            border-radius: 0;
+        }
+
+        /* Modal Overlay Background */
+        .modal-overlay {
+            background-color: rgba(0, 0, 0, 0.6);
+        }
+    </style>
+</head>
+
+<body
+    class="bg-surface font-body-md text-primary selection:bg-primary selection:text-on-primary min-h-screen flex flex-col pt-16 pb-20">
+    <!-- TopNavBar (From JSON) -->
+    <header
+        class="bg-surface dark:bg-primary fixed top-0 w-full z-50 flex items-stretch h-16 border-b-2 border-primary dark:border-on-primary">
+        <div class="flex items-center px-4 border-r-2 border-primary dark:border-on-primary">
+            <span
+                class="font-headline-lg text-headline-lg font-black text-primary dark:text-on-primary uppercase">POS-TERMINAL-V1</span>
+        </div>
+        <nav class="flex-1 flex items-stretch overflow-x-auto">
+            <a class="text-primary dark:text-on-primary border-r-2 border-primary dark:border-on-primary px-4 py-2 hover:bg-primary hover:text-on-primary dark:hover:bg-on-primary dark:hover:text-primary transition-none active:invert flex items-center"
+                href="#">
+                <span class="font-headline-md text-headline-md">ORDERS</span>
+            </a>
+            <a class="bg-primary text-on-primary dark:bg-on-primary dark:text-primary px-4 py-2 hover:bg-primary hover:text-on-primary dark:hover:bg-on-primary dark:hover:text-primary transition-none active:invert flex items-center border-r-2 border-primary dark:border-on-primary"
+                href="#">
+                <span class="font-headline-md text-headline-md">TABLES</span>
+            </a>
+            <a class="text-primary dark:text-on-primary border-r-2 border-primary dark:border-on-primary px-4 py-2 hover:bg-primary hover:text-on-primary dark:hover:bg-on-primary dark:hover:text-primary transition-none active:invert flex items-center"
+                href="#">
+                <span class="font-headline-md text-headline-md">MENU</span>
+            </a>
+            <a class="text-primary dark:text-on-primary border-r-2 border-primary dark:border-on-primary px-4 py-2 hover:bg-primary hover:text-on-primary dark:hover:bg-on-primary dark:hover:text-primary transition-none active:invert flex items-center"
+                href="#">
+                <span class="font-headline-md text-headline-md">STAFF</span>
+            </a>
+            <a class="text-primary dark:text-on-primary border-r-2 border-primary dark:border-on-primary px-4 py-2 hover:bg-primary hover:text-on-primary dark:hover:bg-on-primary dark:hover:text-primary transition-none active:invert flex items-center"
+                href="#">
+                <span class="font-headline-md text-headline-md">REPORTS</span>
+            </a>
+        </nav>
+        <div class="flex items-stretch border-l-2 border-primary dark:border-on-primary">
+            <button
+                class="px-6 py-2 bg-surface text-primary font-headline-md text-headline-md hover:bg-primary hover:text-on-primary transition-none active:invert flex items-center">
+                LOGOUT
+            </button>
+        </div>
+    </header>
+    <!-- Main Content Area: Table Grid (Dimmed visually via overlay later) -->
+    <main class="flex-1 p-gutter relative bg-surface-variant flex gap-gutter flex-wrap content-start">
+        <!-- Legend Bar -->
+        <div class="w-full flex items-center bg-surface border-2 border-primary mb-2 p-2 gap-4">
+            <div class="flex items-center gap-2">
+                <div class="w-4 h-4 bg-on-tertiary-container border border-primary"></div>
+                <span class="font-label-bold text-label-bold text-primary">ACTIVE</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <div class="w-4 h-4 bg-surface border border-primary"></div>
+                <span class="font-label-bold text-label-bold text-primary">FREE</span>
+            </div>
+        </div>
+        <!-- Table Grid Container -->
+        <div
+            class="w-full grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 xl:grid-cols-12 gap-gutter bg-primary p-gutter brutalist-border">
+            <!-- Table 1 -->
+            <button
+                class="bg-surface flex flex-col items-center justify-center aspect-square p-2 hover:invert transition-none active:scale-95">
+                <span class="font-display-price text-display-price text-primary">1</span>
+            </button>
+            <!-- Table 2 (Active) -->
+            <button
+                class="bg-on-tertiary-container flex flex-col items-center justify-center aspect-square p-2 hover:opacity-90 transition-none active:scale-95">
+                <span class="font-display-price text-display-price text-on-tertiary">2</span>
+                <span class="font-label-bold text-label-bold text-on-tertiary mt-2">$45.20</span>
+            </button>
+            <!-- Table 3 -->
+            <button
+                class="bg-surface flex flex-col items-center justify-center aspect-square p-2 hover:invert transition-none active:scale-95">
+                <span class="font-display-price text-display-price text-primary">3</span>
+            </button>
+            <!-- Table 4 (Active) -->
+            <button
+                class="bg-on-tertiary-container flex flex-col items-center justify-center aspect-square p-2 hover:opacity-90 transition-none active:scale-95">
+                <span class="font-display-price text-display-price text-on-tertiary">4</span>
+                <span class="font-label-bold text-label-bold text-on-tertiary mt-2">$12.50</span>
+            </button>
+            <!-- Table 5 -->
+            <button
+                class="bg-surface flex flex-col items-center justify-center aspect-square p-2 hover:invert transition-none active:scale-95">
+                <span class="font-display-price text-display-price text-primary">5</span>
+            </button>
+            <!-- Table 6 -->
+            <button
+                class="bg-surface flex flex-col items-center justify-center aspect-square p-2 hover:invert transition-none active:scale-95">
+                <span class="font-display-price text-display-price text-primary">6</span>
+            </button>
+            <!-- Table 7 (Active - The one being inspected) -->
+            <button
+                class="bg-on-tertiary-container flex flex-col items-center justify-center aspect-square p-2 ring-4 ring-primary ring-inset z-10">
+                <span class="font-display-price text-display-price text-on-tertiary">7</span>
+                <span class="font-label-bold text-label-bold text-on-tertiary mt-2">$47.85</span>
+            </button>
+            <!-- Table 8 -->
+            <button
+                class="bg-surface flex flex-col items-center justify-center aspect-square p-2 hover:invert transition-none active:scale-95">
+                <span class="font-display-price text-display-price text-primary">8</span>
+            </button>
+            <!-- Table 9 -->
+            <button
+                class="bg-surface flex flex-col items-center justify-center aspect-square p-2 hover:invert transition-none active:scale-95">
+                <span class="font-display-price text-display-price text-primary">9</span>
+            </button>
+            <!-- Table 10 (Active) -->
+            <button
+                class="bg-on-tertiary-container flex flex-col items-center justify-center aspect-square p-2 hover:opacity-90 transition-none active:scale-95">
+                <span class="font-display-price text-display-price text-on-tertiary">10</span>
+                <span class="font-label-bold text-label-bold text-on-tertiary mt-2">$89.00</span>
+            </button>
+            <!-- Table 11 -->
+            <button
+                class="bg-surface flex flex-col items-center justify-center aspect-square p-2 hover:invert transition-none active:scale-95">
+                <span class="font-display-price text-display-price text-primary">11</span>
+            </button>
+            <!-- Table 12 -->
+            <button
+                class="bg-surface flex flex-col items-center justify-center aspect-square p-2 hover:invert transition-none active:scale-95">
+                <span class="font-display-price text-display-price text-primary">12</span>
+            </button>
+            <!-- Table 13 -->
+            <button
+                class="bg-surface flex flex-col items-center justify-center aspect-square p-2 hover:invert transition-none active:scale-95">
+                <span class="font-display-price text-display-price text-primary">13</span>
+            </button>
+            <!-- Table 14 -->
+            <button
+                class="bg-surface flex flex-col items-center justify-center aspect-square p-2 hover:invert transition-none active:scale-95">
+                <span class="font-display-price text-display-price text-primary">14</span>
+            </button>
+            <!-- Table 15 (Active) -->
+            <button
+                class="bg-on-tertiary-container flex flex-col items-center justify-center aspect-square p-2 hover:opacity-90 transition-none active:scale-95">
+                <span class="font-display-price text-display-price text-on-tertiary">15</span>
+                <span class="font-label-bold text-label-bold text-on-tertiary mt-2">$104.20</span>
+            </button>
+            <!-- Fill remaining row roughly -->
+            <button
+                class="bg-surface flex flex-col items-center justify-center aspect-square p-2 hover:invert transition-none active:scale-95">
+                <span class="font-display-price text-display-price text-primary">16</span>
+            </button>
+            <button
+                class="bg-surface flex flex-col items-center justify-center aspect-square p-2 hover:invert transition-none active:scale-95">
+                <span class="font-display-price text-display-price text-primary">17</span>
+            </button>
+            <button
+                class="bg-on-tertiary-container flex flex-col items-center justify-center aspect-square p-2 hover:opacity-90 transition-none active:scale-95">
+                <span class="font-display-price text-display-price text-on-tertiary">18</span>
+                <span class="font-label-bold text-label-bold text-on-tertiary mt-2">$21.50</span>
+            </button>
+            <button
+                class="bg-surface flex flex-col items-center justify-center aspect-square p-2 hover:invert transition-none active:scale-95">
+                <span class="font-display-price text-display-price text-primary">19</span>
+            </button>
+            <button
+                class="bg-surface flex flex-col items-center justify-center aspect-square p-2 hover:invert transition-none active:scale-95">
+                <span class="font-display-price text-display-price text-primary">20</span>
+            </button>
+        </div>
+    </main>
+    <!-- Modal Overlay -->
+    <div class="fixed inset-0 z-[60] modal-overlay flex items-center justify-center p-4">
+        <!-- Order Preview Modal -->
+        <div class="bg-surface brutalist-border w-full max-w-lg flex flex-col shadow-none">
+            <!-- Modal Header -->
+            <div
+                class="bg-primary text-on-primary flex justify-between items-center px-4 py-3 border-b-2 border-primary">
+                <h2 class="font-headline-md text-headline-md uppercase tracking-wide">TABLE 7 — Order #128</h2>
+                <button class="text-on-primary hover:text-on-tertiary-container active:scale-95 transition-none p-1">
+                    <span class="material-symbols-outlined font-bold">close</span>
+                </button>
+            </div>
+            <!-- Modal Content (Receipt List) -->
+            <div class="bg-surface p-0">
+                <ul class="flex flex-col border-b-4 border-primary">
+                    <li
+                        class="flex justify-between items-center p-4 border-b border-primary bg-surface hover:bg-surface-variant transition-none">
+                        <div class="flex flex-col">
+                            <span class="font-label-bold text-label-bold text-primary">Margherita Pizza</span>
+                            <span class="font-label-reg text-label-reg text-secondary">x2</span>
+                        </div>
+                        <span class="font-body-lg text-body-lg font-bold text-primary">$28.00</span>
+                    </li>
+                    <li
+                        class="flex justify-between items-center p-4 border-b border-primary bg-surface hover:bg-surface-variant transition-none">
+                        <div class="flex flex-col">
+                            <span class="font-label-bold text-label-bold text-primary">Coke</span>
+                            <span class="font-label-reg text-label-reg text-secondary">x3</span>
+                        </div>
+                        <span class="font-body-lg text-body-lg font-bold text-primary">$9.00</span>
+                    </li>
+                    <li
+                        class="flex justify-between items-center p-4 border-b border-primary bg-surface hover:bg-surface-variant transition-none">
+                        <div class="flex flex-col">
+                            <span class="font-label-bold text-label-bold text-primary">Garlic Bread</span>
+                            <span class="font-label-reg text-label-reg text-secondary">x1</span>
+                        </div>
+                        <span class="font-body-lg text-body-lg font-bold text-primary">$6.50</span>
+                    </li>
+                </ul>
+                <!-- Totals Section -->
+                <div class="p-4 bg-surface-container flex flex-col gap-2">
+                    <div class="flex justify-between items-center">
+                        <span class="font-body-md text-body-md text-primary">Subtotal</span>
+                        <span class="font-body-md text-body-md font-bold text-primary">$43.50</span>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="font-body-md text-body-md text-primary">Tax (10%)</span>
+                        <span class="font-body-md text-body-md font-bold text-primary">$4.35</span>
+                    </div>
+                    <div class="flex justify-between items-center mt-2 pt-2 border-t-2 border-primary">
+                        <span class="font-headline-lg text-headline-lg font-black text-primary uppercase">TOTAL</span>
+                        <span
+                            class="font-headline-lg text-headline-lg font-black text-on-tertiary-container">$47.85</span>
+                    </div>
+                </div>
+            </div>
+            <!-- Modal Footer Actions -->
+            <div class="flex border-t-2 border-primary">
+                <button
+                    class="flex-1 bg-surface text-primary font-button-text text-button-text py-4 uppercase brutalist-border-right hover:bg-primary hover:text-on-primary transition-none active:invert">
+                    EDIT ORDER
+                </button>
+                <button
+                    class="flex-1 bg-on-tertiary-container text-on-tertiary font-button-text text-button-text py-4 uppercase hover:opacity-90 transition-none active:scale-[0.98]">
+                    VIEW BILL
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- Footer (From JSON) -->
+    <footer
+        class="bg-tertiary-container dark:bg-tertiary-container fixed bottom-0 left-0 w-full z-50 h-20 flex items-center justify-center border-t-4 border-primary dark:border-on-primary">
+        <div
+            class="absolute left-4 top-1/2 -translate-y-1/2 text-on-tertiary-container font-headline-lg text-headline-lg">
+            SYSTEM STATUS: OPERATIONAL
+        </div>
+        <button
+            class="bg-tertiary-container text-on-tertiary-container font-black px-8 py-4 uppercase hover:opacity-90 active:scale-95 transition-transform border-2 border-on-tertiary-container">
+            SEND TO KITCHEN
+        </button>
+    </footer>
+</body>
+
+</html>
