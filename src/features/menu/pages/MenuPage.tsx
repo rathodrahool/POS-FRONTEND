@@ -61,7 +61,7 @@ export default function MenuPage() {
   })
 
   return (
-    <div className="flex flex-col h-full w-full bg-[#e2e2e2] pt-[80px] pb-24 overflow-y-auto" style={{ height: '100vh' }}>
+    <div className="flex flex-col h-screen w-full bg-[#e2e2e2] pt-[80px] overflow-hidden">
       
       {/* Category Tabs Header Bar (embedded inside the top main) */}
       <section className="w-full flex items-center bg-white p-2 overflow-x-auto whitespace-nowrap gap-2 shrink-0 select-none border-b-2 border-black">
@@ -132,7 +132,7 @@ export default function MenuPage() {
       </section>
 
       {/* MAIN PRODUCTS GRID LIST (matches h2.html) */}
-      <main className="flex-1 p-4 overflow-y-auto">
+      <main className="flex-1 p-4 overflow-y-auto pb-6">
         {isProductsLoading ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
             {Array.from({ length: 10 }).map((_, idx) => (
