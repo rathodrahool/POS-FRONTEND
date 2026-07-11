@@ -48,6 +48,11 @@ function getMockItemsForTxn(txnId: string, total: number): StuffedItem[] {
  */
 export default function ReportsPage() {
   const [dateFilter, setDateFilter] = useState<'today' | 'week' | 'pick'>('today')
+  const [expandedTxnId, setExpandedTxnId] = useState<string | null>(null)
+
+  const toggleExpand = (txnId: string) => {
+    setExpandedTxnId(expandedTxnId === txnId ? null : txnId)
+  }
 
   // 1. Fetch daily summary metadata
   const { data: summary } = useQuery({
@@ -154,12 +159,19 @@ export default function ReportsPage() {
                     })
                     const itemsString = items.map((it) => `${it.qty}x ${it.name}`).join(', ')
 
+                    const isExpanded = expandedTxnId === txn.id
+
                     return (
                       <tr
                         key={txn.id}
+                        onClick={() => toggleExpand(txn.id)}
                         className={cn(
-                          'border-b-2 border-black last:border-b-0 hover:bg-gray-100 transition-none',
-                          idx % 2 === 1 ? 'bg-gray-50' : 'bg-white'
+                          'border-b-2 border-black last:border-b-0 transition-none cursor-pointer',
+                          isExpanded
+                            ? 'bg-[#ff3b00]/10 hover:bg-[#ff3b00]/15'
+                            : idx % 2 === 1
+                            ? 'bg-gray-50 hover:bg-gray-100'
+                            : 'bg-white hover:bg-gray-100'
                         )}
                       >
                         <td className="p-3 border-r-2 border-black font-black uppercase text-black">
@@ -168,8 +180,34 @@ export default function ReportsPage() {
                         <td className="p-3 border-r-2 border-black font-bold text-gray-500">
                           {hourMinute}
                         </td>
-                        <td className="p-3 border-r-2 border-black text-black font-medium">
-                          {itemsString}
+                        <td className="p-3 border-r-2 border-black text-black font-semibold">
+                          <div className={cn(
+                            "grid transition-all duration-300 ease-in-out",
+                            isExpanded ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                          )}>
+                            <div className="overflow-hidden">
+                              <div className="flex flex-col gap-1.5 py-1">
+                                {items.map((line, lIdx) => (
+                                  <div key={lIdx} className="flex justify-between items-center border-b border-black/5 last:border-b-0 py-1 hover:bg-black/5 px-1 animate-fadeIn">
+                                    <span className="uppercase text-black font-bold">{line.qty}x {line.name}</span>
+                                    <span className="font-mono text-gray-700 font-bold">{formatPrice(line.price * line.qty)}</span>
+                                  </div>
+                                ))}
+                                <div className="flex items-center justify-center pt-1 gap-1 text-[10px] text-gray-400 font-black uppercase">
+                                  <span>FOLD DETAILS</span>
+                                  <span className="material-symbols-outlined text-[14px] font-bold">expand_less</span>
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                          {!isExpanded && (
+                            <div className="flex items-center justify-between w-full h-full">
+                              <span className="truncate max-w-[420px]">
+                                {itemsString}
+                              </span>
+                              <span className="material-symbols-outlined text-[18px] text-gray-500 font-bold shrink-0 pl-2">expand_more</span>
+                            </div>
+                          )}
                         </td>
                         <td className="p-3 border-r-2 border-black font-bold uppercase text-gray-700 text-center">
                           {txn.paymentMethod}
