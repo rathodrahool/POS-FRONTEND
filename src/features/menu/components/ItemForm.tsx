@@ -17,6 +17,7 @@ interface ItemFormProps {
   initialData?: MenuItemFormData
   onSubmit: (data: MenuItemFormData) => void
   onCancel: () => void
+  onDelete?: () => void
   isPending?: boolean
   submitLabel?: string
   isEdit?: boolean
@@ -30,6 +31,7 @@ export function ItemForm({
   initialData,
   onSubmit,
   onCancel,
+  onDelete,
   isPending = false,
   isEdit = false,
   className,
@@ -207,17 +209,32 @@ export function ItemForm({
 
         {/* Modal Footer Controls */}
         <div className="flex border-t-2 border-black pt-4 mt-2 gap-2">
+          {isEdit && onDelete && (
+            <button
+              type="button"
+              onClick={onDelete}
+              className="w-1/3 border-2 border-red-600 bg-white text-red-600 font-bold py-3 uppercase hover:bg-red-50 transition-none cursor-pointer outline-none"
+            >
+              DELETE
+            </button>
+          )}
           <button
             type="button"
             onClick={onCancel}
-            className="w-1/2 border-2 border-black bg-white text-black font-bold py-3 uppercase hover:bg-gray-100 transition-none cursor-pointer outline-none"
+            className={cn(
+              isEdit && onDelete ? 'w-1/3' : 'w-1/2',
+              'border-2 border-black bg-white text-black font-bold py-3 uppercase hover:bg-gray-100 transition-none cursor-pointer outline-none'
+            )}
           >
             CANCEL
           </button>
           <button
             type="submit"
             disabled={isPending}
-            className="w-1/2 border-2 border-[#ff3b00] bg-[#ff3b00] text-white font-bold py-3 uppercase hover:opacity-95 transition-none cursor-pointer outline-none"
+            className={cn(
+              isEdit && onDelete ? 'w-1/3' : 'w-1/2',
+              'border-2 border-[#ff3b00] bg-[#ff3b00] text-white font-bold py-3 uppercase hover:opacity-95 transition-none cursor-pointer outline-none'
+            )}
           >
             {isPending ? 'SAVING...' : isEdit ? 'SAVE ITEM' : 'ADD ITEM'}
           </button>

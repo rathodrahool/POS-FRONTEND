@@ -1,7 +1,10 @@
 import { useParams, useNavigate } from 'react-router-dom'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { getProducts, createProduct, updateProduct } from '@/features/menu/api/menu.api'
+import { getProducts, createProduct, updateProduct, deleteProduct } from '@/features/menu/api/menu.api'
 import { ItemForm, MenuItemFormData } from '@/features/menu/components/ItemForm'
+import { ConfirmationModal } from '@/components/ui/ConfirmationModal'
+import { toast } from '@/hooks/useToast'
+import { useState } from 'react'
 import MenuPage from './MenuPage'
 
 /**
@@ -14,6 +17,7 @@ export default function ItemFormPage() {
   const navigate = useNavigate()
   const queryClient = useQueryClient()
   const isEdit = itemId !== undefined && itemId !== 'new'
+  const [confirmDeleteOpen, setConfirmDeleteOpen] = useState(false)
 
   // 1. Fetch product if editing
   const { data: products = [], isLoading: isProductsLoading } = useQuery({
@@ -26,6 +30,16 @@ export default function ItemFormPage() {
   const editProduct = products.find((p) => p.id === itemId)
 
   // 2. Mutations
+  const deleteMutation = useMutation({
+    mutationFn: deleteProduct,
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['products'] })
+      toast.success('Product deleted successfully')
+      setConfirmDeleteOpen(false)
+      navigate('/menu')
+    },
+  })
+
   const createMutation = useMutation({
     mutationFn: createProduct,
     onSuccess: () => {
@@ -86,10 +100,27 @@ export default function ItemFormPage() {
             isEdit={isEdit}
             onSubmit={handleSubmit}
             onCancel={() => navigate('/menu')}
+            onDelete={() => setConfirmDeleteOpen(true)}
             isPending={createMutation.isPending || updateMutation.isPending}
           />
         )}
       </div>
+
+      <ConfirmationModal
+        isOpen={confirmDeleteOpen}
+        onClose={() => setConfirmDeleteOpen(false)}
+        onConfirm={() => {
+          if (itemId) {
+            deleteMutation.mutate(itemId)
+          }
+        }}
+        title="DELETE MENU ITEM"
+        message={`Are you sure you want to delete "${editProduct?.name}"? This action cannot be undone.`}
+        confirmText="DELETE"
+        cancelText="CANCEL"
+        variant="danger"
+        isPending={deleteMutation.isPending}
+      />
 
     </div>
   )

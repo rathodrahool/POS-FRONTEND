@@ -112,7 +112,7 @@ export default function MenuPage() {
             onClick={() => navigate('/menu/items/new')}
             className="px-4 py-1.5 bg-white text-black border-2 border-black hover:bg-[#ff3b00] hover:border-[#ff3b00] hover:text-white font-bold uppercase tracking-wider text-xs flex items-center gap-1 cursor-pointer transition-none"
           >
-            ➕ ADD ITEM
+            + ADD ITEM
           </button>
         </div>
       </section>
@@ -140,10 +140,9 @@ export default function MenuPage() {
             ))}
           </div>
         ) : filteredProducts.length === 0 ? (
-          <div className="border-2 border-black bg-white p-12 text-center select-none">
-            <span className="text-4xl">🔎</span>
-            <h3 className="font-extrabold text-lg mt-4 uppercase">NO CATALOG PRODUCTS MATCHED</h3>
-            <p className="text-gray-500 font-bold text-xs mt-1 uppercase">Adjust filters or register new product listings.</p>
+          <div className="w-full bg-white border-2 border-black py-16 px-4 text-center select-none rounded-none flex flex-col items-center justify-center">
+            <h3 className="font-extrabold text-base text-black uppercase tracking-wider">NO CATALOG PRODUCTS MATCHED</h3>
+            <p className="text-gray-500 font-bold text-xs mt-2 uppercase tracking-widest">Adjust filters or register new product listings.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4">
