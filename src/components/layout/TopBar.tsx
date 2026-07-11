@@ -1,16 +1,13 @@
 import { useLocation, NavLink, useNavigate } from 'react-router-dom'
-import { useCartStore } from '@/features/pos/store/cart.store'
-import { OrderType } from '@/types/common.types'
 
 /**
  * TopBar — Renders screen-specific headers.
- * - Route `/pos`: Renders h1.html style header (Order Types + Table Input + icons).
- * - Other Routes: Renders h8.html style header (POS-TERMINAL-V1 + tabs ORDERS, TABLES, MENU, REPORTS + LOGOUT).
+ * - Route `/pos`: Renders branding logo.
+ * - Other Routes: Renders tabs ORDERS, TABLES, MENU, REPORTS.
  */
 export function TopBar() {
   const { pathname } = useLocation()
   const navigate = useNavigate()
-  const { orderType, setOrderType, tableId, setTableId } = useCartStore()
 
   const isPosPage = pathname === '/pos'
   const isReportsPage = pathname === '/reports'
@@ -39,45 +36,8 @@ export function TopBar() {
             onClick={() => navigate('/tables')}
             className="font-black text-2xl text-[#f83900] tracking-tight cursor-pointer hover:opacity-80 active:scale-95"
           >
-            RAPID-POS
+            POS
           </span>
-          <nav className="flex items-stretch h-full py-2 bg-black gap-2">
-            {(['DINE_IN', 'TAKEAWAY', 'DELIVERY'] as OrderType[]).map((type) => (
-              <button
-                key={type}
-                onClick={() => setOrderType(type)}
-                className={`font-bold px-4 py-1 hover:bg-[#858383] hover:text-[#1c1b1b] transition-none border-2 flex items-center justify-center cursor-pointer ${
-                  orderType === type
-                    ? 'bg-[#f83900] text-white border-transparent'
-                    : 'text-white border-white'
-                }`}
-              >
-                {type.replace('_', '-')}
-              </button>
-            ))}
-          </nav>
-        </div>
-        <div className="flex items-center gap-4">
-          <input
-            type="text"
-            className="h-10 w-32 px-3 border-2 border-white bg-white text-black font-bold focus:outline-none focus:border-[#f83900] placeholder:text-gray-400"
-            placeholder="Table No."
-            value={tableId || ''}
-            onChange={(e) => setTableId(e.target.value || null)}
-          />
-          <button className="h-10 w-10 flex items-center justify-center text-white hover:bg-gray-800 transition-none border-2 border-transparent cursor-pointer">
-            <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>
-              account_circle
-            </span>
-          </button>
-          <button 
-            className="h-10 w-10 flex items-center justify-center text-white hover:bg-gray-800 transition-none border-2 border-transparent cursor-pointer"
-            onClick={() => navigate('/menu')}
-          >
-            <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>
-              settings
-            </span>
-          </button>
         </div>
       </header>
     )
@@ -91,7 +51,7 @@ export function TopBar() {
         className="flex items-center px-6 border-r-2 border-black cursor-pointer hover:bg-gray-100"
       >
         <span className="font-extrabold text-xl tracking-tight uppercase">
-          POS-TERMINAL-V1
+          POS
         </span>
       </div>
       <nav className="flex-1 flex items-stretch overflow-x-auto">
@@ -136,14 +96,7 @@ export function TopBar() {
           REPORTS
         </NavLink>
       </nav>
-      <div className="flex items-stretch border-l-2 border-black">
-        <button 
-          onClick={() => navigate('/tables')}
-          className="px-6 py-2 bg-white text-black font-bold hover:bg-black hover:text-white transition-none cursor-pointer"
-        >
-          LOGOUT
-        </button>
-      </div>
+
     </header>
   )
 }

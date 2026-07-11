@@ -25,6 +25,8 @@ export default function PosPage() {
     orderType,
     tableId,
     subtotal,
+    setOrderType,
+    setTableId,
   } = useCart()
 
   // 1. Fetch all products to lookup by code
@@ -71,29 +73,7 @@ export default function PosPage() {
     }
   }
 
-  // VOID active cart
-  const handleVoidCart = () => {
-    if (items.length === 0) return
-    if (confirm('Are you sure you want to VOID this order? This clears all items.')) {
-      clearCart()
-      setNote('')
-      setDiscountAmount(0)
-    }
-  }
 
-  // Apply simple flat discount
-  const handleApplyDiscount = () => {
-    if (items.length === 0) return
-    const amountStr = prompt('Enter discount amount (Rupees):', '2.00')
-    if (amountStr !== null) {
-      const amt = parseFloat(amountStr)
-      if (!isNaN(amt) && amt >= 0 && amt <= subtotal) {
-        setDiscountAmount(amt)
-      } else {
-        alert('Invalid discount amount.')
-      }
-    }
-  }
 
   // Submit to kitchen
   const handleSendToKitchen = () => {
@@ -118,27 +98,69 @@ export default function PosPage() {
   const finalTotal = parseFloat((discountedSubtotal + calculatedTax).toFixed(2))
 
   return (
-    <div className="flex flex-col h-full w-full bg-[#e2e2e2] pt-[80px] pb-[104px] px-4 overflow-hidden" style={{ height: '100vh' }}>
+    <div className="flex flex-col h-full w-full bg-[#e2e2e2] pt-[80px] pb-4 px-4 overflow-hidden" style={{ height: '100vh' }}>
       <main className="flex-1 flex flex-col gap-2 max-w-[1920px] w-full mx-auto min-h-0">
         
         {/* Primary Input Zone */}
         <section className="w-full flex flex-col gap-1 flex-shrink-0">
-          <form onSubmit={handleCodeSubmit} className="relative w-full">
-            <input
-              ref={inputRef}
-              type="text"
-              className="w-full h-16 px-4 font-bold text-xl border-2 border-black bg-white text-black focus:outline-none focus:border-4 focus:border-black placeholder:text-gray-400"
-              placeholder="Enter Item Code"
-              value={codeInput}
-              onChange={(e) => setCodeInput(e.target.value)}
-            />
-            <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-black text-[32px] pointer-events-none select-none">
-              keyboard
-            </span>
-          </form>
+          <div className="flex flex-col lg:flex-row items-stretch gap-2 w-full">
+            {/* 1. Order Type (DINE-IN, TAKEAWAY, DELIVERY) Selector */}
+            <div className="flex bg-black p-[2px] gap-[2px] shrink-0 h-16">
+              {(['DINE_IN', 'TAKEAWAY', 'DELIVERY'] as const).map((type, idx) => (
+                <button
+                  key={type}
+                  type="button"
+                  tabIndex={idx + 1}
+                  onClick={() => setOrderType(type)}
+                  className={`font-black px-6 hover:bg-black hover:text-white transition-none flex items-center justify-center cursor-pointer text-sm tracking-wider uppercase select-none ${
+                    orderType === type
+                      ? 'bg-[#f83900] text-white'
+                      : 'bg-white text-black'
+                  }`}
+                >
+                  {type.replace('_', '-')}
+                </button>
+              ))}
+            </div>
+
+            {/* 2. Table Number Input */}
+            <div className="shrink-0 h-16">
+              <input
+                type="text"
+                tabIndex={4}
+                className="h-full w-36 px-4 border-2 border-black bg-white text-black font-extrabold text-lg focus:outline-none focus:border-4 focus:border-black placeholder:text-gray-400 uppercase"
+                placeholder="TABLE NO."
+                value={tableId || ''}
+                onChange={(e) => setTableId(e.target.value || null)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') {
+                    e.preventDefault()
+                    inputRef.current?.focus()
+                  }
+                }}
+              />
+            </div>
+
+            {/* 3. Enter Item Code Input */}
+            <form onSubmit={handleCodeSubmit} className="relative flex-1 h-16">
+              <input
+                ref={inputRef}
+                type="text"
+                tabIndex={5}
+                className="w-full h-full px-4 pr-12 font-bold text-xl border-2 border-black bg-white text-black focus:outline-none focus:border-4 focus:border-black placeholder:text-gray-400"
+                placeholder="Enter Item Code"
+                value={codeInput}
+                onChange={(e) => setCodeInput(e.target.value)}
+              />
+              <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-black text-[32px] pointer-events-none select-none">
+                keyboard
+              </span>
+            </form>
+          </div>
+
           <button
             onClick={() => navigate('/menu')}
-            className="font-bold text-sm text-black underline hover:bg-black hover:text-white w-max px-1 py-0.5 transition-none text-left bg-transparent border-none cursor-pointer"
+            className="font-bold text-sm text-black underline hover:bg-black hover:text-white w-max px-1 py-0.5 mt-1 transition-none text-left bg-transparent border-none cursor-pointer"
           >
             Browse Menu Instead
           </button>
@@ -270,59 +292,16 @@ export default function PosPage() {
             <div className="bg-black p-[2px] mt-4 shrink-0">
               <button
                 type="button"
-                onClick={() => {
-                  if (items.length === 0) return
-                  // Mock visual receipt or print action
-                  alert(`POS RECEIPT PRINT SIMULATION\n\nItems: ${items.length}\nTotal: ${formatPrice(finalTotal)}\nNotes: ${note || 'None'}`)
-                }}
+                onClick={handleSendToKitchen}
                 disabled={items.length === 0}
-                className="w-full bg-white border-2 border-black h-12 font-bold hover:bg-black hover:text-white active:bg-[#f83900] transition-none disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer uppercase text-sm"
+                className="w-full bg-[#f83900] text-white border-2 border-transparent h-14 font-black hover:bg-black hover:text-white transition-none disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer uppercase text-base"
               >
-                PRINT BILL
+                SEND TO KITCHEN
               </button>
             </div>
           </div>
         </section>
       </main>
-
-      {/* BottomNavBar */}
-      <nav className="fixed bottom-0 left-0 w-full z-50 flex h-20 items-stretch border-t-4 border-black bg-white gap-[2px] select-none shrink-0">
-        <button
-          type="button"
-          onClick={handleVoidCart}
-          className="flex flex-col items-center justify-center bg-black text-white h-full w-full hover:bg-[#dfe0e0] hover:text-[#1a1c1c] active:invert transition-none cursor-pointer border-none"
-        >
-          <span className="material-symbols-outlined mb-1">cancel</span>
-          <span className="font-bold uppercase tracking-wider text-[14px]">VOID</span>
-        </button>
-        <button
-          type="button"
-          onClick={handleApplyDiscount}
-          className="flex flex-col items-center justify-center bg-black text-white h-full w-full hover:bg-[#dfe0e0] hover:text-[#1a1c1c] active:invert transition-none cursor-pointer border-none"
-        >
-          <span className="material-symbols-outlined mb-1">sell</span>
-          <span className="font-bold uppercase tracking-wider text-[14px]">DISCOUNT</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => {
-            if (items.length === 0) return
-            alert('Order Splitted! Split by items: 1/2.')
-          }}
-          className="flex flex-col items-center justify-center bg-black text-white h-full w-full hover:bg-[#dfe0e0] hover:text-[#1a1c1c] active:invert transition-none cursor-pointer border-none"
-        >
-          <span className="material-symbols-outlined mb-1">call_split</span>
-          <span className="font-bold uppercase tracking-wider text-[14px]">SPLIT</span>
-        </button>
-        <button
-          type="button"
-          onClick={handleSendToKitchen}
-          className="flex flex-col items-center justify-center bg-[#f83900] text-white h-full w-full hover:bg-[#dfe0e0] hover:text-[#1a1c1c] active:invert transition-none cursor-pointer border-none"
-        >
-          <span className="material-symbols-outlined mb-1 text-[28px]">restaurant</span>
-          <span className="font-bold uppercase tracking-wider text-[14px]">SEND TO KITCHEN</span>
-        </button>
-      </nav>
     </div>
   )
 }
