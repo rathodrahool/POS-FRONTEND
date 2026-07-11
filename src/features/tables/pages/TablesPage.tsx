@@ -89,7 +89,7 @@ export default function TablesPage() {
   }
 
   return (
-    <div className="flex flex-col h-full w-full bg-[#e2e2e2] pt-[80px] pb-4 px-4 overflow-y-auto relative" style={{ height: '100vh' }}>
+    <div className="flex flex-col h-full w-full bg-[#e2e2e2] pt-[80px] pb-4 px-4 overflow-hidden relative" style={{ height: '100vh' }}>
       <main className="flex-1 flex flex-col gap-2 max-w-[1920px] w-full mx-auto min-h-0 relative">
         
         {/* Legend Bar */}
@@ -105,12 +105,13 @@ export default function TablesPage() {
         </section>
 
         {/* Table Grid Container */}
-        <section className="w-full flex-1 min-h-0 bg-white">
+        <section className="w-full flex-1 min-h-0 bg-white flex flex-col">
           <TableGrid
             tables={tables}
             selectedTableId={selectedTable ? selectedTable.id : null}
             onSelectTable={handleSelectTable}
             isLoading={isTablesLoading}
+            className="h-full"
           />
         </section>
       </main>

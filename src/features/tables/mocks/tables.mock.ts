@@ -11,7 +11,7 @@ const activeTableBalances: Record<number, number> = {
   22: 8.50,
 }
 
-export const MOCK_TABLES: Table[] = Array.from({ length: 30 }, (_, idx) => {
+export const MOCK_TABLES: Table[] = Array.from({ length: 15 }, (_, idx) => {
   const tableNum = idx + 1
   const isActive = !!activeTableBalances[tableNum]
 

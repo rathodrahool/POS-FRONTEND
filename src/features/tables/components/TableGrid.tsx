@@ -24,18 +24,20 @@ export function TableGrid({
 }: TableGridProps) {
   if (isLoading) {
     return (
-      <div className={cn('grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 xl:grid-cols-12 gap-[2px] bg-black p-[2px] w-full border-2 border-black animate-pulse')}>
-        {Array.from({ length: 12 }).map((_, idx) => (
+      <div className={cn('grid grid-cols-3 grid-rows-5 sm:grid-cols-5 sm:grid-rows-3 gap-[2px] bg-black p-[2px] w-full h-full border-2 border-black animate-pulse')}>
+        {Array.from({ length: 15 }).map((_, idx) => (
           <div
             key={idx}
-            className="aspect-square bg-white border border-black animate-pulse"
+            className="w-full h-full bg-white border border-black animate-pulse"
           />
         ))}
       </div>
     )
   }
 
-  if (tables.length === 0) {
+  const displayedTables = tables.slice(0, 15)
+
+  if (displayedTables.length === 0) {
     return (
       <div className="p-4">
         <EmptyState
@@ -50,11 +52,11 @@ export function TableGrid({
   return (
     <div
       className={cn(
-        'grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 xl:grid-cols-12 gap-[2px] bg-black p-[2px] w-full border-2 border-black',
+        'grid grid-cols-3 grid-rows-5 sm:grid-cols-5 sm:grid-rows-3 gap-[2px] bg-black p-[2px] w-full h-full border-2 border-black',
         className,
       )}
     >
-      {tables.map((table) => {
+      {displayedTables.map((table) => {
         const balance = table.currentOrderId 
           ? MOCK_ORDER_PREVIEWS[table.currentOrderId]?.total 
           : undefined

@@ -30,7 +30,7 @@ export function TableCard({
       type="button"
       onClick={onClick}
       className={cn(
-        'w-full aspect-square flex flex-col items-center justify-center p-2 transition-none cursor-pointer select-none border-2 border-black outline-none',
+        'w-full h-full flex flex-col items-center justify-center p-2 transition-none cursor-pointer select-none border-2 border-black outline-none',
         isOccupied
           ? 'bg-[#FF3B00] text-white hover:opacity-95'
           : 'bg-white text-black hover:bg-black hover:text-white',

@@ -64,8 +64,8 @@ export default function MenuPage() {
     <div className="flex flex-col h-full w-full bg-[#e2e2e2] pt-[80px] pb-24 overflow-y-auto" style={{ height: '100vh' }}>
       
       {/* Category Tabs Header Bar (embedded inside the top main) */}
-      <section className="w-full flex items-center bg-black p-2 overflow-x-auto whitespace-nowrap gap-2 shrink-0 select-none border-b-2 border-black">
-        <h2 className="font-black text-white text-lg mr-4 uppercase select-none pl-2">MENU</h2>
+      <section className="w-full flex items-center bg-white p-2 overflow-x-auto whitespace-nowrap gap-2 shrink-0 select-none border-b-2 border-black">
+        <h2 className="font-black text-black text-lg mr-4 uppercase select-none pl-2">MENU</h2>
         
         <div className="flex gap-2 overflow-x-auto scrollbar-none">
           <button
@@ -74,8 +74,8 @@ export default function MenuPage() {
             className={cn(
               'px-4 py-1.5 text-xs font-bold uppercase transition-none border-2 shrink-0 cursor-pointer',
               selectedCategory === 'ALL'
-                ? 'bg-white text-black border-white'
-                : 'bg-black text-white border-white hover:bg-white hover:text-black'
+                ? 'bg-black text-white border-black'
+                : 'bg-white text-black border-black hover:bg-black hover:text-white'
             )}
           >
             ALL
@@ -88,8 +88,8 @@ export default function MenuPage() {
               className={cn(
                 'px-4 py-1.5 text-xs font-bold uppercase transition-none border-2 shrink-0 cursor-pointer',
                 selectedCategory.toUpperCase() === cat.name.toUpperCase()
-                  ? 'bg-white text-black border-white'
-                  : 'bg-black text-white border-white hover:bg-white hover:text-black'
+                  ? 'bg-black text-white border-black'
+                  : 'bg-white text-black border-black hover:bg-black hover:text-white'
               )}
             >
               {cat.name}
@@ -102,7 +102,7 @@ export default function MenuPage() {
           <button
             type="button"
             onClick={() => navigate('/menu/categories')}
-            className="px-4 py-1.5 bg-black text-white border-2 border-white hover:bg-white hover:text-black font-bold uppercase tracking-wider text-xs flex items-center gap-1 cursor-pointer transition-none"
+            className="px-4 py-1.5 bg-white text-black border-2 border-black hover:bg-black hover:text-white font-bold uppercase tracking-wider text-xs flex items-center gap-1 cursor-pointer transition-none"
           >
             CATEGORIES
             <span className="material-symbols-outlined text-[14px]">expand_more</span>
@@ -110,7 +110,7 @@ export default function MenuPage() {
           <button
             type="button"
             onClick={() => navigate('/menu/items/new')}
-            className="px-4 py-1.5 bg-white text-black border-2 border-transparent hover:bg-[#ff3b00] hover:text-white font-bold uppercase tracking-wider text-xs flex items-center gap-1 cursor-pointer transition-none"
+            className="px-4 py-1.5 bg-white text-black border-2 border-black hover:bg-[#ff3b00] hover:border-[#ff3b00] hover:text-white font-bold uppercase tracking-wider text-xs flex items-center gap-1 cursor-pointer transition-none"
           >
             ➕ ADD ITEM
           </button>
