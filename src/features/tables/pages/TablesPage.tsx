@@ -89,7 +89,7 @@ export default function TablesPage() {
   }
 
   return (
-    <div className="flex flex-col h-full w-full bg-[#e2e2e2] pt-[80px] pb-[104px] px-4 overflow-y-auto relative" style={{ height: '100vh' }}>
+    <div className="flex flex-col h-full w-full bg-[#e2e2e2] pt-[80px] pb-4 px-4 overflow-y-auto relative" style={{ height: '100vh' }}>
       <main className="flex-1 flex flex-col gap-2 max-w-[1920px] w-full mx-auto min-h-0 relative">
         
         {/* Legend Bar */}
@@ -214,19 +214,6 @@ export default function TablesPage() {
         document.body
       )}
 
-      {/* Footer System Status Bar fixed styling */}
-      <footer className="bg-black text-white fixed bottom-0 left-0 w-full z-50 h-20 flex items-center justify-center border-t-4 border-black">
-        <div className="absolute left-4 top-1/2 -translate-y-1/2 text-[#f83900] font-black text-lg tracking-wider">
-          SYSTEM STATUS: OPERATIONAL
-        </div>
-        <button
-          type="button"
-          onClick={() => navigate('/pos')}
-          className="bg-[#f83900] text-white hover:bg-white hover:text-black font-black px-8 h-12 uppercase active:scale-95 transition-none border-2 border-transparent cursor-pointer"
-        >
-          OPEN NEW ORDER CARTS
-        </button>
-      </footer>
     </div>
   )
 }
