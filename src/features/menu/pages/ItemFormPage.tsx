@@ -75,7 +75,7 @@ export default function ItemFormPage() {
       <div className="absolute inset-0 bg-black/50 z-10 pointer-events-none" />
 
       {/* Modal Container Overlay centered centering */}
-      <div className="absolute inset-0 z-20 flex items-center justify-center p-4">
+      <div className="absolute inset-0 z-20 flex items-center justify-center pt-[90px] pb-6 px-4">
         {isEdit && isProductsLoading ? (
           <div className="w-full max-w-md bg-white border-2 border-black p-8 text-center font-bold tracking-wider animate-pulse">
             RETRIEVING PRODUCT PROFILE DATA...

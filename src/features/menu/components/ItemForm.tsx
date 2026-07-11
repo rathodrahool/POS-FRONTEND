@@ -97,8 +97,7 @@ export function ItemForm({
         </button>
       </header>
 
-      {/* Form Form container */}
-      <form onSubmit={handleSubmit} className="p-4 flex flex-col gap-4 max-h-[80vh] overflow-y-auto">
+      <form onSubmit={handleSubmit} className="p-4 flex flex-col gap-4 max-h-[65vh] overflow-y-auto">
         
         {/* Row 1: Code & Name */}
         <div className="flex gap-2 w-full">
@@ -175,20 +174,7 @@ export function ItemForm({
           />
         </div>
 
-        {/* Hidden Prep Time so schema validation works fine but page is clean */}
-        <div className="flex gap-2 w-full items-center">
-          <div className="w-full flex justify-between items-center bg-gray-50 border-2 border-dashed border-gray-400 p-2">
-            <label className="text-[10px] font-bold text-gray-500 uppercase">Prep Time: {prepTime} Mins</label>
-            <input
-              type="range"
-              min={1}
-              max={60}
-              value={prepTime}
-              onChange={(e) => setPrepTime(Number(e.target.value))}
-              className="h-1 cursor-pointer accent-[#ff3b00] w-1/2"
-            />
-          </div>
-        </div>
+
 
         {/* Row 4: Image Upload Upload */}
         <div className="flex flex-col w-full">
