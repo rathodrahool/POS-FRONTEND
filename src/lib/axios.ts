@@ -1,4 +1,5 @@
 import axios from 'axios'
+import { toast } from '@/hooks/useToast'
 
 /**
  * Pre-configured Axios instance.
@@ -24,17 +25,40 @@ api.interceptors.request.use((config) => {
   return config
 })
 
-/** Response interceptor — normalize error messages */
+/** Response interceptor — success toast on mutations & normalize error messages */
 api.interceptors.response.use(
-  (response) => response,
+  (response) => {
+    const method = response.config.method?.toUpperCase()
+    if (method && ['POST', 'PUT', 'PATCH', 'DELETE'].includes(method)) {
+      const data = response.data
+      const message = typeof data === 'object' && data !== null && 'message' in data ? (data as { message?: unknown }).message : undefined
+      if (typeof message === 'string' && message.trim() !== '') {
+        toast.success(message)
+      }
+    }
+    return response
+  },
   (error: unknown) => {
     if (axios.isAxiosError(error)) {
-      const message =
-        (error.response?.data as { message?: string })?.message ??
-        error.message ??
-        'An unexpected error occurred'
+      const responseData = error.response?.data as Record<string, unknown> | undefined
+      let message = 'An unexpected error occurred'
+      
+      if (responseData) {
+        if (Array.isArray(responseData.message)) {
+          message = responseData.message.join('. ')
+        } else if (typeof responseData.message === 'string') {
+          message = responseData.message
+        } else if (typeof responseData.error === 'string') {
+          message = responseData.error
+        }
+      } else if (error.message) {
+        message = error.message
+      }
+      
+      toast.error(message)
       return Promise.reject(new Error(message))
     }
     return Promise.reject(error)
   },
 )
+

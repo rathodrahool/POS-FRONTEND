@@ -2,6 +2,9 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { cn } from '@/utils/cn'
+import { toast } from '@/hooks/useToast'
+import { ConfirmationModal } from '@/components/ui/ConfirmationModal'
+import { Category } from '@/features/pos/types/pos.types'
 import { getCategories, createCategory, deleteCategory, getProducts } from '@/features/menu/api/menu.api'
 
 interface CategoryListProps {
@@ -15,6 +18,7 @@ interface CategoryListProps {
 export function CategoryList({ className }: CategoryListProps) {
   const queryClient = useQueryClient()
   const [newCatName, setNewCatName] = useState('')
+  const [deleteTarget, setDeleteTarget] = useState<Category | null>(null)
 
   // 1. Fetch categories
   const { data: categories = [] } = useQuery({
@@ -41,6 +45,8 @@ export function CategoryList({ className }: CategoryListProps) {
     mutationFn: deleteCategory,
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['categories'] })
+      toast.success('Category deleted successfully')
+      setDeleteTarget(null)
     },
   })
 
@@ -128,7 +134,7 @@ export function CategoryList({ className }: CategoryListProps) {
                   <button
                     type="button"
                     disabled={deleteMutation.isPending}
-                    onClick={() => deleteMutation.mutate(cat.id)}
+                    onClick={() => setDeleteTarget(cat)}
                     className="font-bold text-xs text-red-600 hover:text-black uppercase cursor-pointer bg-transparent border-none"
                   >
                     DELETE
@@ -146,6 +152,22 @@ export function CategoryList({ className }: CategoryListProps) {
           CHANGES SAVE AUTOMATICALLY
         </span>
       </div>
+
+      <ConfirmationModal
+        isOpen={deleteTarget !== null}
+        onClose={() => setDeleteTarget(null)}
+        onConfirm={() => {
+          if (deleteTarget) {
+            deleteMutation.mutate(deleteTarget.id)
+          }
+        }}
+        title="DELETE CATEGORY"
+        message={`Are you sure you want to delete the category "${deleteTarget?.name}"? All associations will be updated.`}
+        confirmText="DELETE"
+        cancelText="CANCEL"
+        variant="danger"
+        isPending={deleteMutation.isPending}
+      />
 
     </div>
   )

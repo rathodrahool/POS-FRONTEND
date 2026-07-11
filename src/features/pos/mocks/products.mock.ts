@@ -1,11 +1,5 @@
-import { Product, Category } from '../types/pos.types'
+import { Product } from '../types/pos.types'
 
-export const MOCK_CATEGORIES: Category[] = [
-  { id: 'cat-burgers', name: 'BURGERS', code: 'B' },
-  { id: 'cat-sides', name: 'SIDES', code: 'S' },
-  { id: 'cat-drinks', name: 'DRINKS', code: 'D' },
-  { id: 'cat-pizzas', name: 'PIZZAS', code: 'P' },
-]
 
 export const MOCK_PRODUCTS: Product[] = [
   {

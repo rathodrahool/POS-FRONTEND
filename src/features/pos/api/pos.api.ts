@@ -1,6 +1,6 @@
 import { api } from '@/lib/axios'
 import { Category, Product, CreateOrderPayload } from '../types/pos.types'
-import { MOCK_CATEGORIES, MOCK_PRODUCTS } from '../mocks/products.mock'
+import { MOCK_PRODUCTS } from '../mocks/products.mock'
 
 // Toggle this to test real API connectivity with axios
 const USE_MOCKS = true
@@ -9,11 +9,10 @@ const USE_MOCKS = true
  * Fetch all food categories for POS filtering.
  */
 export async function getCategories(): Promise<Category[]> {
-  if (USE_MOCKS) {
-    return Promise.resolve(MOCK_CATEGORIES)
-  }
-  const response = await api.get('/categories')
-  return response.data
+  // Query with limit=100 so that we get all categories for filtering in the POS dashboard
+  const response = await api.get('/categories', { params: { limit: 100 } })
+  // Unwrap data from the standard NestJS PaginatedResponse envelope
+  return response.data.data
 }
 
 /**

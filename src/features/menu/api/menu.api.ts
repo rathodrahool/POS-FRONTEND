@@ -1,6 +1,6 @@
 import { api } from '@/lib/axios'
 import { Category, Product } from '@/features/pos/types/pos.types'
-import { MOCK_CATEGORIES, MOCK_PRODUCTS } from '@/features/pos/mocks/products.mock'
+import { MOCK_PRODUCTS } from '@/features/pos/mocks/products.mock'
 
 const USE_MOCKS = true
 
@@ -11,11 +11,10 @@ export type { Category, Product }
  * Fetch all categories in POS management.
  */
 export async function getCategories(): Promise<Category[]> {
-  if (USE_MOCKS) {
-    return Promise.resolve(MOCK_CATEGORIES)
-  }
-  const response = await api.get('/categories')
-  return response.data
+  // Query with limit=100 so that we get all categories for the UI tabs/configuration
+  const response = await api.get('/categories', { params: { limit: 100 } })
+  // Unwrap data from the standard NestJS PaginatedResponse envelope
+  return response.data.data
 }
 
 /**
@@ -79,29 +78,19 @@ export async function deleteProduct(id: string): Promise<{ success: boolean }> {
  * Add a new Menu Category.
  */
 export async function createCategory(payload: Omit<Category, 'id'>): Promise<Category> {
-  const newCat: Category = {
-    id: `cat-${Math.floor(Math.random() * 100000)}`,
-    ...payload,
-  }
-  if (USE_MOCKS) {
-    MOCK_CATEGORIES.push(newCat)
-    return Promise.resolve(newCat)
-  }
-  const response = await api.post('/categories', payload)
-  return response.data
+  // Send ONLY the fields matching backend's CreateCategoryDto (name and sortOrder optional)
+  // to avoid backend validation failure on non-whitelisted parameters like 'code'
+  const response = await api.post('/categories', {
+    name: payload.name,
+  })
+  // Unwrap from NestJS SuccessResponse envelope
+  return response.data.data
 }
 
 /**
  * Delete a Menu Category.
  */
 export async function deleteCategory(id: string): Promise<{ success: boolean }> {
-  if (USE_MOCKS) {
-    const idx = MOCK_CATEGORIES.findIndex((c) => c.id === id)
-    if (idx !== -1) {
-      MOCK_CATEGORIES.splice(idx, 1)
-    }
-    return Promise.resolve({ success: true })
-  }
-  const response = await api.delete(`/categories/${id}`)
-  return response.data
+  await api.delete(`/categories/${id}`)
+  return { success: true }
 }

@@ -68,3 +68,20 @@ select:focus {
 ::-webkit-scrollbar-track { background: var(--color-neutral); }
 ::-webkit-scrollbar-thumb { background: var(--color-primary); }
 
+/* ── Toast Animations ──────────────────────────────────────── */
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slide-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+
