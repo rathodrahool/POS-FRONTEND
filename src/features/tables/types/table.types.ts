@@ -7,6 +7,7 @@ export interface Table {
   capacity: number
   status: TableStatus
   currentOrderId: string | null
+  currentOrderTotal?: number
 }
 
 /** Detail order preview overlay when table is checked */

@@ -1,61 +1,76 @@
 import { api } from '@/lib/axios'
 import { Table, OrderPreview } from '../types/table.types'
-import { MOCK_TABLES, MOCK_ORDER_PREVIEWS } from '../mocks/tables.mock'
-
-const USE_MOCKS = true
 
 /**
- * Fetch all dining tables.
+ * Map raw backend RestTable record to the frontend Table model.
+ */
+export function mapTableToFrontend(table: any): Table {
+  return {
+    id: table.id.toString(),
+    number: table.tableNumber,
+    capacity: 4, // Default layout capacity per standard table tile
+    status: table.status || 'FREE',
+    currentOrderId: table.currentOrderId || null,
+    currentOrderTotal: table.currentOrderTotal !== null && table.currentOrderTotal !== undefined
+      ? Number(table.currentOrderTotal)
+      : undefined,
+  }
+}
+
+/**
+ * Map raw backend OrderEntity to frontend OrderPreview representation.
+ */
+export function mapOrderToPreview(order: any): OrderPreview {
+  return {
+    orderId: order.id,
+    tableId: order.tableId ? order.tableId.toString() : '',
+    tableName: order.tableId ? `TABLE ${order.tableId}` : 'WALK-IN',
+    subtotal: typeof order.subtotal === 'string' ? parseFloat(order.subtotal) : Number(order.subtotal),
+    tax: typeof order.taxAmount === 'string' ? parseFloat(order.taxAmount) : Number(order.taxAmount),
+    total: typeof order.total === 'string' ? parseFloat(order.total) : Number(order.total),
+    items: (order.items || []).map((item: any) => ({
+      id: item.id,
+      productId: item.menuItemId,
+      name: item.itemNameSnapshot,
+      quantity: Number(item.quantity),
+      unitPrice: typeof item.priceSnapshot === 'string' ? parseFloat(item.priceSnapshot) : Number(item.priceSnapshot),
+      totalPrice: (typeof item.priceSnapshot === 'string' ? parseFloat(item.priceSnapshot) : Number(item.priceSnapshot)) * Number(item.quantity)
+    }))
+  }
+}
+
+/**
+ * Fetch all dining tables from NestJS API.
  */
 export async function getTables(): Promise<Table[]> {
-  if (USE_MOCKS) {
-    return Promise.resolve(MOCK_TABLES)
-  }
-  const response = await api.get('/tables')
-  return response.data
+  const response = await api.get('/tables', { params: { limit: 100 } })
+  return (response.data.data || []).map(mapTableToFrontend)
 }
 
 /**
  * Fetch table status by ID.
  */
 export async function getTableById(id: string): Promise<Table> {
-  if (USE_MOCKS) {
-    const table = MOCK_TABLES.find((t) => t.id === id)
-    if (!table) throw new Error('Table not found')
-    return Promise.resolve(table)
-  }
   const response = await api.get(`/tables/${id}`)
-  return response.data
+  return mapTableToFrontend(response.data.data)
 }
 
 /**
  * Fetch preview of the active order assigned to a table.
  */
 export async function getTableOrderPreview(orderId: string): Promise<OrderPreview> {
-  if (USE_MOCKS) {
-    const preview = MOCK_ORDER_PREVIEWS[orderId]
-    if (!preview) throw new Error('Order preview not found')
-    return Promise.resolve(preview)
-  }
-  const response = await api.get(`/orders/${orderId}/preview`)
-  return response.data
+  const response = await api.get(`/orders/${orderId}`)
+  return mapOrderToPreview(response.data.data)
 }
 
 /**
- * Update general status of a table (e.g. mark FREE/RESERVED).
+ * Update general status of a table.
  */
 export async function updateTableStatus(
   id: string,
   status: 'FREE' | 'OCCUPIED' | 'RESERVED',
   currentOrderId: string | null = null,
 ): Promise<Table> {
-  if (USE_MOCKS) {
-    const table = MOCK_TABLES.find((t) => t.id === id)
-    if (!table) throw new Error('Table not found')
-    table.status = status
-    table.currentOrderId = currentOrderId
-    return Promise.resolve(table)
-  }
   const response = await api.patch(`/tables/${id}`, { status, currentOrderId })
-  return response.data
+  return mapTableToFrontend(response.data.data)
 }

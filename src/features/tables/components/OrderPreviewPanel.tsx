@@ -37,9 +37,9 @@ export function OrderPreviewPanel({
           className,
         )}
       >
-        <span className="text-4xl mb-4" role="img" aria-label="Table status indicator">
-          🛎️
-        </span>
+        <div className="w-8 h-8 border-2 border-black bg-black mb-4 flex items-center justify-center select-none">
+          <span className="text-white text-xs font-bold font-mono">i</span>
+        </div>
         <h4 className="text-[var(--font-size-sm)] font-bold uppercase tracking-wider text-[#0d0d0d]">
           SELECT ACTIVE OCCUPIED TABLE
         </h4>

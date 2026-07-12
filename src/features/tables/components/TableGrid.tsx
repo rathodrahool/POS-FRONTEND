@@ -2,7 +2,6 @@ import { cn } from '@/utils/cn'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { Table } from '../types/table.types'
 import { TableCard } from './TableCard'
-import { MOCK_ORDER_PREVIEWS } from '../mocks/tables.mock'
 
 interface TableGridProps {
   tables: Table[]
@@ -43,7 +42,6 @@ export function TableGrid({
         <EmptyState
           title="NO TABLES CONFIGURED"
           description="Access server dashboard config files to define layout mappings."
-          icon="🪑"
         />
       </div>
     )
@@ -58,7 +56,7 @@ export function TableGrid({
     >
       {displayedTables.map((table) => {
         const balance = table.currentOrderId 
-          ? MOCK_ORDER_PREVIEWS[table.currentOrderId]?.total 
+          ? table.currentOrderTotal 
           : undefined
 
         return (

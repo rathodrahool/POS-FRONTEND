@@ -34,7 +34,6 @@ export function MenuGrid({ products, onAdd, isLoading = false, className }: Menu
         <EmptyState
           title="NO PRODUCTS FOUND"
           description="Try selecting a different category or update the inventory catalog."
-          icon="🍽️"
         />
       </div>
     )
