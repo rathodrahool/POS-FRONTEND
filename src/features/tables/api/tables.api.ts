@@ -74,3 +74,19 @@ export async function updateTableStatus(
   const response = await api.patch(`/tables/${id}`, { status, currentOrderId })
   return mapTableToFrontend(response.data.data)
 }
+
+/**
+ * Create a new table with the next sequential tableNumber.
+ */
+export async function createTable(tableNumber: number): Promise<Table> {
+  const response = await api.post('/tables', { tableNumber })
+  return mapTableToFrontend(response.data.data)
+}
+
+/**
+ * Soft-delete a table by its internal ID.
+ */
+export async function deleteTable(id: string): Promise<void> {
+  await api.delete(`/tables/${id}`)
+}
+

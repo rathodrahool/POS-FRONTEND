@@ -56,12 +56,22 @@ export function TopBar() {
         <NavLink
           to="/reports"
           className={({ isActive }) =>
-            `px-6 py-2 flex items-center font-bold tracking-wider transition-none ${
+            `border-r-2 border-black px-6 py-2 flex items-center font-bold tracking-wider transition-none ${
               isActive ? 'bg-black text-white' : 'bg-white text-black hover:bg-gray-100'
             }`
           }
         >
           REPORTS
+        </NavLink>
+        <NavLink
+          to="/settings"
+          className={({ isActive }) =>
+            `px-6 py-2 flex items-center font-bold tracking-wider transition-none ${
+              isActive ? 'bg-black text-white' : 'bg-white text-black hover:bg-gray-100'
+            }`
+          }
+        >
+          SETTINGS
         </NavLink>
       </nav>
     </header>

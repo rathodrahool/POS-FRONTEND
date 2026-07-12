@@ -13,6 +13,7 @@ const ItemFormPage = lazy(() => import('@/features/menu/pages/ItemFormPage'))
 const BillPage = lazy(() => import('@/features/billing/pages/BillPage'))
 const PaymentPage = lazy(() => import('@/features/billing/pages/PaymentPage'))
 const ReportsPage = lazy(() => import('@/features/reports/pages/ReportsPage'))
+const SettingsPage = lazy(() => import('@/features/settings/pages/SettingsPage'))
 
 // ── Page loading fallback ──────────────────────────────────
 function PageLoader() {
@@ -69,6 +70,10 @@ export const router = createBrowserRouter([
       {
         path: 'reports',
         element: <Suspense fallback={<PageLoader />}><ReportsPage /></Suspense>,
+      },
+      {
+        path: 'settings',
+        element: <Suspense fallback={<PageLoader />}><SettingsPage /></Suspense>,
       },
     ],
   },
