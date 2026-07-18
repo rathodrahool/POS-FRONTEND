@@ -10,6 +10,7 @@ import { OrderItem } from './OrderItem'
 import { useCart } from '../hooks/useCart'
 import { createOrder } from '../api/pos.api'
 import { getTables } from '@/features/tables/api/tables.api'
+import { toast } from '@/hooks/useToast'
 
 interface OrderPanelProps {
   className?: string
@@ -63,7 +64,7 @@ export function OrderPanel({ className }: OrderPanelProps) {
   const handleSendToKitchen = () => {
     if (items.length === 0) return
     if (orderType === 'DINE_IN' && !tableId) {
-      alert('Please select a Table Number for DINE-IN orders.')
+      toast.error('Please select a Table Number for DINE-IN orders.')
       return
     }
 
@@ -72,7 +73,7 @@ export function OrderPanel({ className }: OrderPanelProps) {
       const targetNumber = parseInt(tableId!.replace(/\D/g, ''), 10)
       const matched = dbTables.find((t) => t.number === targetNumber)
       if (!matched) {
-        alert(`Table number ${targetNumber} does not exist. Please check settings.`)
+        toast.error(`Table number ${targetNumber} does not exist. Please check settings.`)
         return
       }
       resolvedTableId = matched.id

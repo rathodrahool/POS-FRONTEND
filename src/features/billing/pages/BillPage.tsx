@@ -5,6 +5,7 @@ import { getBillByOrderId, payBill } from '@/features/billing/api/billing.api'
 import { PaymentMethod } from '@/types/common.types'
 import { formatPrice } from '@/utils/formatPrice'
 import PosPage from '@/features/pos/pages/PosPage'
+import { toast } from '@/hooks/useToast'
 
 /**
  * BillPage — preview check invoice and payment overlay `/bill/:orderId`.
@@ -55,7 +56,7 @@ export default function BillPage() {
 
   // Handle printing mockup
   const handlePrintMock = () => {
-    alert('PRINTING CHECK RECEIPT...')
+    toast.info('PRINTING CHECK RECEIPT...')
   }
 
   if (isBillLoading) {

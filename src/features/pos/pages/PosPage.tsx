@@ -6,6 +6,7 @@ import { useCart } from '@/features/pos/hooks/useCart'
 import { Product } from '@/features/pos/types/pos.types'
 import { formatPrice } from '@/utils/formatPrice'
 import { getTables } from '@/features/tables/api/tables.api'
+import { toast } from '@/hooks/useToast'
 
 /**
  * PosPage — Code-taking POS layout aligned to h1.html.
@@ -53,14 +54,14 @@ export default function PosPage() {
     mutationFn: createOrder,
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['tables'] })
-      alert(`Order successfully sent to kitchen! ID: ${data.orderId}`)
+      toast.success(`Order successfully sent to kitchen! ID: ${data.orderId}`)
       clearCart()
       setNote('')
       setDiscountAmount(0)
       navigate('/tables')
     },
     onError: () => {
-      alert('Failed to send order to kitchen.')
+      toast.error('Failed to send order to kitchen.')
     },
   })
 
@@ -136,22 +137,22 @@ export default function PosPage() {
       setCodeInput('')
       setSuggestions([])
     } else {
-      alert(`Product code or name "${trimmed}" not found or currently unavailable.`)
+      toast.error(`Product code or name "${trimmed}" not found or currently unavailable.`)
     }
   }
 
   // Submit to kitchen
   const handleSendToKitchen = () => {
     if (items.length === 0) {
-      alert('Order cart is empty.')
+      toast.error('Order cart is empty.')
       return
     }
     if (orderType === 'DINE_IN' && !tableId) {
-      alert('Please enter a Table Number for DINE-IN orders.')
+      toast.error('Please enter a Table Number for DINE-IN orders.')
       return
     }
     if (tableError) {
-      alert(`Cannot send order to kitchen: ${tableError}`)
+      toast.error(`Cannot send order to kitchen: ${tableError}`)
       return
     }
 
@@ -160,7 +161,7 @@ export default function PosPage() {
       const targetNumber = parseInt(tableId!.replace(/\D/g, ''), 10)
       const matched = dbTables.find((t) => t.number === targetNumber)
       if (!matched) {
-        alert(`Table number ${targetNumber} does not exist. Please check settings.`)
+        toast.error(`Table number ${targetNumber} does not exist. Please check settings.`)
         return
       }
       resolvedTableId = matched.id
