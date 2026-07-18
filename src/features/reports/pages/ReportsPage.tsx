@@ -12,21 +12,57 @@ import { cn } from '@/utils/cn'
 export default function ReportsPage() {
   const [dateFilter, setDateFilter] = useState<'today' | 'week' | 'pick'>('today')
   const [expandedTxnId, setExpandedTxnId] = useState<string | null>(null)
+  
+  // Custom Date Picker Range Dates (YYYY-MM-DD format for input bounds)
+  const [customDateFrom, setCustomDateFrom] = useState(() => new Date().toISOString().split('T')[0])
+  const [customDateTo, setCustomDateTo] = useState(() => new Date().toISOString().split('T')[0])
 
   const toggleExpand = (txnId: string) => {
     setExpandedTxnId(expandedTxnId === txnId ? null : txnId)
   }
 
+  // Compute date strings to pass to API based on active filter
+  let activeDateFrom: string | undefined
+  let activeDateTo: string | undefined
+
+  if (dateFilter === 'today') {
+    const today = new Date()
+    today.setHours(0, 0, 0, 0)
+    activeDateFrom = today.toISOString()
+    
+    const todayEnd = new Date()
+    todayEnd.setHours(23, 59, 59, 999)
+    activeDateTo = todayEnd.toISOString()
+  } else if (dateFilter === 'week') {
+    const start = new Date()
+    start.setDate(start.getDate() - 7)
+    start.setHours(0, 0, 0, 0)
+    activeDateFrom = start.toISOString()
+    
+    const todayEnd = new Date()
+    todayEnd.setHours(23, 59, 59, 999)
+    activeDateTo = todayEnd.toISOString()
+  } else {
+    // custom date pick range
+    const start = new Date(customDateFrom)
+    start.setHours(0, 0, 0, 0)
+    activeDateFrom = start.toISOString()
+    
+    const end = new Date(customDateTo)
+    end.setHours(23, 59, 59, 999)
+    activeDateTo = end.toISOString()
+  }
+
   // 1. Fetch daily summary metadata
   const { data: summary } = useQuery({
-    queryKey: ['dailySummary'],
-    queryFn: getDailySummary,
+    queryKey: ['dailySummary', activeDateFrom, activeDateTo],
+    queryFn: () => getDailySummary({ dateFrom: activeDateFrom, dateTo: activeDateTo }),
   })
 
   // 2. Fetch past transaction history lists
   const { data: transactions = [], isLoading: isTransactionsLoading } = useQuery({
-    queryKey: ['transactions'],
-    queryFn: getTransactions,
+    queryKey: ['transactions', activeDateFrom, activeDateTo],
+    queryFn: () => getTransactions({ dateFrom: activeDateFrom, dateTo: activeDateTo }),
   })
 
   // Calculate sum of active transactions on screen
@@ -41,7 +77,25 @@ export default function ReportsPage() {
         <section className="w-full flex items-center justify-between bg-white px-2 py-2 border-2 border-black shrink-0 select-none">
           <h2 className="font-black text-black text-lg uppercase select-none pl-2">REPORTS</h2>
           
-          <div className="flex gap-2 pr-1">
+          <div className="flex gap-2 pr-1 items-center">
+            {dateFilter === 'pick' && (
+              <div className="flex items-center gap-1 bg-[#f0f0f0] border-2 border-black px-2 py-1 select-text animate-fadeIn">
+                <input
+                  type="date"
+                  value={customDateFrom}
+                  onChange={(e) => setCustomDateFrom(e.target.value)}
+                  className="font-mono text-xs font-black text-black outline-none border-none bg-transparent cursor-pointer uppercase"
+                />
+                <span className="font-black text-xs px-1 text-black select-none">TO</span>
+                <input
+                  type="date"
+                  value={customDateTo}
+                  onChange={(e) => setCustomDateTo(e.target.value)}
+                  className="font-mono text-xs font-black text-black outline-none border-none bg-transparent cursor-pointer uppercase"
+                />
+              </div>
+            )}
+
             <button
               onClick={() => setDateFilter('today')}
               type="button"

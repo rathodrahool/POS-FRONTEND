@@ -56,8 +56,10 @@ function mapOrderToTransaction(order: RawOrder): Transaction {
  * Fetch overall sales summary.
  * GET /reports/sales
  */
-export async function getDailySummary(): Promise<DailySummary> {
-  const { data } = await api.get('/reports/sales')
+export async function getDailySummary(filters?: { dateFrom?: string; dateTo?: string }): Promise<DailySummary> {
+  const { data } = await api.get('/reports/sales', {
+    params: filters,
+  })
   return mapSummary(data.data ?? data)
 }
 
@@ -66,9 +68,9 @@ export async function getDailySummary(): Promise<DailySummary> {
  * GET /orders?status=PAID&limit=100
  * (No dedicated /reports/transactions endpoint — orders table is the source of truth.)
  */
-export async function getTransactions(): Promise<Transaction[]> {
+export async function getTransactions(filters?: { dateFrom?: string; dateTo?: string }): Promise<Transaction[]> {
   const { data } = await api.get('/orders', {
-    params: { status: 'PAID', limit: 100 },
+    params: { status: 'PAID', limit: 100, ...filters },
   })
   const orders: any[] = data.data ?? []
   return orders.map(mapOrderToTransaction)
