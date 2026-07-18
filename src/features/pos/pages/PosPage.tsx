@@ -3,6 +3,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from 'react-router-dom'
 import { getProducts, createOrder } from '@/features/pos/api/pos.api'
 import { useCart } from '@/features/pos/hooks/useCart'
+import { Product } from '@/features/pos/types/pos.types'
 import { formatPrice } from '@/utils/formatPrice'
 import { getTables } from '@/features/tables/api/tables.api'
 
@@ -17,6 +18,7 @@ export default function PosPage() {
   const [note, setNote] = useState('')
   const [discountAmount, setDiscountAmount] = useState(0) // dynamic discount support
   const [tableError, setTableError] = useState<string | null>(null)
+  const [suggestions, setSuggestions] = useState<Product[]>([])
   const inputRef = useRef<HTMLInputElement>(null)
   const tableInputRef = useRef<HTMLInputElement>(null)
 
@@ -94,21 +96,47 @@ export default function PosPage() {
     }
   }, [tableId, orderType, dbTables])
 
-  // Handle entry of product code
+  // Real-time client-side autocomplete matching
+  useEffect(() => {
+    const trimmed = codeInput.trim().toUpperCase()
+    if (!trimmed || trimmed.length < 2) {
+      setSuggestions([])
+      return
+    }
+
+    const matches = products.filter(
+      (p) =>
+        p.isAvailable &&
+        (p.code.toUpperCase().includes(trimmed) ||
+          p.name.toUpperCase().includes(trimmed))
+    )
+    setSuggestions(matches.slice(0, 5))
+  }, [codeInput, products])
+
+  // Handle entry of product code or product name
   const handleCodeSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     const trimmed = codeInput.trim().toUpperCase()
     if (!trimmed) return
 
+    // Find custom match:
+    // 1. Check exact code match
+    // 2. Check exact name match
+    // 3. Check partial name match
     const matchedProduct = products.find(
       (p) => p.code.toUpperCase() === trimmed && p.isAvailable
+    ) || products.find(
+      (p) => p.name.toUpperCase() === trimmed && p.isAvailable
+    ) || products.find(
+      (p) => p.name.toUpperCase().includes(trimmed) && p.isAvailable
     )
 
     if (matchedProduct) {
       addItem(matchedProduct)
       setCodeInput('')
+      setSuggestions([])
     } else {
-      alert(`Product code "${trimmed}" not found or currently unavailable.`)
+      alert(`Product code or name "${trimmed}" not found or currently unavailable.`)
     }
   }
 
@@ -217,11 +245,43 @@ export default function PosPage() {
                 className="w-full h-full px-4 pr-12 font-bold text-xl border-2 border-black bg-white text-black focus:outline-none focus:border-4 focus:border-black placeholder:text-gray-400"
                 placeholder="Enter Item Code"
                 value={codeInput}
-                onChange={(e) => setCodeInput(e.target.value)}
+                onChange={(e) => {
+                  let val = e.target.value
+                  // Automatically convert item codes (alphanumeric suffixing digits like b01) to UPPERCASE
+                  if (/^[a-zA-Z]+\d+$/.test(val)) {
+                     val = val.toUpperCase()
+                  }
+                  setCodeInput(val)
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') {
+                    setSuggestions([])
+                  }
+                }}
               />
               <span className="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-black text-[32px] pointer-events-none select-none">
                 keyboard
               </span>
+              {suggestions.length > 0 && (
+                <div className="absolute top-[68px] left-0 right-0 bg-white border-2 border-black z-30 shadow-none">
+                  {suggestions.map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      onClick={() => {
+                        addItem(p)
+                        setCodeInput('')
+                        setSuggestions([])
+                        inputRef.current?.focus()
+                      }}
+                      className="w-full text-left px-4 py-2 hover:bg-black hover:text-white border-b border-black last:border-b-0 font-bold text-sm flex justify-between items-center cursor-pointer transition-none bg-white text-black"
+                    >
+                      <span className="uppercase">{p.name}</span>
+                      <span className="font-mono text-xs text-gray-400">{p.code}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
             </form>
           </div>
 

@@ -25,10 +25,15 @@ export async function getCategories(): Promise<Category[]> {
 }
 
 /**
- * Fetch menu products. Optional filter by categoryId.
+ * Fetch menu products. Optional filters categoryId or search query.
  */
-export async function getProducts(categoryId?: string): Promise<Product[]> {
-  const response = await api.get('/products', { params: { categoryId, limit: 100 } })
+export async function getProducts(
+  params?: string | { categoryId?: string; search?: string }
+): Promise<Product[]> {
+  const queryParams = typeof params === 'string'
+    ? { categoryId: params, limit: 100 }
+    : { ...params, limit: 100 }
+  const response = await api.get('/products', { params: queryParams })
   return response.data.data.map(mapItemToProduct)
 }
 
