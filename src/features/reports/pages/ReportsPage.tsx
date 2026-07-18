@@ -74,10 +74,10 @@ export default function ReportsPage() {
       <main className="flex-1 flex flex-col gap-2 max-w-[1920px] w-full mx-auto min-h-0 relative">
         
         {/* Reports Header Bar with Right-Aligned Date Toggle Tabs */}
-        <section className="w-full flex items-center justify-between bg-white px-2 py-2 border-2 border-black shrink-0 select-none">
+        <section className="w-full flex flex-col sm:flex-row sm:items-center justify-between bg-white px-2 py-2 gap-2 border-2 border-black shrink-0 select-none">
           <h2 className="font-black text-black text-lg uppercase select-none pl-2">REPORTS</h2>
           
-          <div className="flex gap-2 pr-1 items-center">
+          <div className="flex flex-wrap gap-2 pr-1 items-center">
             {dateFilter === 'pick' && (
               <div className="flex items-center gap-1 bg-[#f0f0f0] border-2 border-black px-2 py-1 select-text animate-fadeIn">
                 <input

@@ -45,7 +45,7 @@ export function TableGrid({
     const { cols, rows } = computeGrid(12) // skeleton uses 12 placeholder tiles
     return (
       <div
-        className={cn('gap-[2px] bg-black p-[2px] w-full h-full border-2 border-black animate-pulse')}
+        className={cn('gap-[2px] bg-black p-[2px] w-full h-full border-2 border-black animate-pulse responsive-table-grid')}
         style={{
           display: 'grid',
           gridTemplateColumns: `repeat(${cols}, 1fr)`,
@@ -74,7 +74,7 @@ export function TableGrid({
 
   return (
     <div
-      className={cn('gap-[2px] bg-black p-[2px] w-full h-full border-2 border-black', className)}
+      className={cn('gap-[2px] bg-black p-[2px] w-full h-full border-2 border-black responsive-table-grid', className)}
       style={{
         display: 'grid',
         gridTemplateColumns: `repeat(${cols}, 1fr)`,

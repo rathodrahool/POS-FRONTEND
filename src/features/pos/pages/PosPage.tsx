@@ -212,7 +212,7 @@ export default function PosPage() {
         
         {/* Primary Input Zone */}
         <section className="w-full flex flex-col gap-1 flex-shrink-0">
-          <div className="flex flex-col lg:flex-row items-stretch gap-2 w-full">
+          <div className="flex flex-col sm:flex-row items-stretch gap-2 w-full">
             {/* 1. Order Type (DINE-IN, TAKEAWAY, DELIVERY) Selector */}
             <div className="flex bg-black p-[2px] gap-[2px] shrink-0 h-16">
               {(['DINE_IN', 'TAKEAWAY', 'DELIVERY'] as const).map((type, idx) => (
@@ -221,7 +221,7 @@ export default function PosPage() {
                   type="button"
                   tabIndex={idx + 1}
                   onClick={() => setOrderType(type)}
-                  className={`font-black px-6 hover:bg-black hover:text-white transition-none flex items-center justify-center cursor-pointer text-sm tracking-wider uppercase select-none ${
+                  className={`font-black px-3 md:px-6 hover:bg-black hover:text-white transition-none flex items-center justify-center cursor-pointer text-xs md:text-sm tracking-wider uppercase select-none ${
                     orderType === type
                       ? 'bg-[#f83900] text-white'
                       : 'bg-white text-black'

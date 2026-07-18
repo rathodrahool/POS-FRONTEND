@@ -12,9 +12,9 @@ export function TopBar() {
     <header className="bg-white text-black fixed top-0 left-0 w-full z-50 flex items-stretch h-16 border-b-2 border-black select-none">
       <div 
         onClick={() => navigate('/tables')}
-        className="flex items-center px-6 border-r-2 border-black cursor-pointer hover:bg-gray-100"
+        className="flex items-center px-3 md:px-6 border-r-2 border-black cursor-pointer hover:bg-gray-100"
       >
-        <span className="font-extrabold text-xl tracking-tight uppercase">
+        <span className="font-extrabold text-base md:text-xl tracking-tight uppercase">
           POS
         </span>
       </div>
@@ -26,7 +26,7 @@ export function TopBar() {
         <NavLink
           to="/pos"
           className={({ isActive }) =>
-            `border-r-2 border-black px-6 py-2 flex items-center font-bold tracking-wider transition-none ${
+            `border-r-2 border-black px-3 md:px-6 py-2 flex items-center font-bold text-[10px] md:text-xs tracking-wider transition-none ${
               isActive ? 'bg-black text-white' : 'bg-white text-black hover:bg-gray-100'
             }`
           }
@@ -36,7 +36,7 @@ export function TopBar() {
         <NavLink
           to="/tables"
           className={({ isActive }) =>
-            `border-r-2 border-black px-6 py-2 flex items-center font-bold tracking-wider transition-none ${
+            `border-r-2 border-black px-3 md:px-6 py-2 flex items-center font-bold text-[10px] md:text-xs tracking-wider transition-none ${
               isActive ? 'bg-black text-white' : 'bg-white text-black hover:bg-gray-100'
             }`
           }
@@ -46,7 +46,7 @@ export function TopBar() {
         <NavLink
           to="/menu"
           className={({ isActive }) =>
-            `border-r-2 border-black px-6 py-2 flex items-center font-bold tracking-wider transition-none ${
+            `border-r-2 border-black px-3 md:px-6 py-2 flex items-center font-bold text-[10px] md:text-xs tracking-wider transition-none ${
               isActive ? 'bg-black text-white' : 'bg-white text-black hover:bg-gray-100'
             }`
           }
@@ -56,7 +56,7 @@ export function TopBar() {
         <NavLink
           to="/reports"
           className={({ isActive }) =>
-            `border-r-2 border-black px-6 py-2 flex items-center font-bold tracking-wider transition-none ${
+            `border-r-2 border-black px-3 md:px-6 py-2 flex items-center font-bold text-[10px] md:text-xs tracking-wider transition-none ${
               isActive ? 'bg-black text-white' : 'bg-white text-black hover:bg-gray-100'
             }`
           }
@@ -66,7 +66,7 @@ export function TopBar() {
         <NavLink
           to="/settings"
           className={({ isActive }) =>
-            `px-6 py-2 flex items-center font-bold tracking-wider transition-none ${
+            `px-3 md:px-6 py-2 flex items-center font-bold text-[10px] md:text-xs tracking-wider transition-none ${
               isActive ? 'bg-black text-white' : 'bg-white text-black hover:bg-gray-100'
             }`
           }

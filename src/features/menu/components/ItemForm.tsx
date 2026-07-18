@@ -103,8 +103,8 @@ export function ItemForm({
       <form onSubmit={handleSubmit} className="p-4 flex flex-col gap-4 max-h-[65vh] overflow-y-auto">
         
         {/* Row 1: Code & Name */}
-        <div className="flex gap-2 w-full">
-          <div className="w-1/4 flex flex-col gap-1">
+        <div className="flex flex-col sm:flex-row gap-2 w-full">
+          <div className="w-full sm:w-1/4 flex flex-col gap-1">
             <label className="text-[10px] font-bold text-black uppercase">Item Code</label>
             <input
               type="text"
@@ -116,7 +116,7 @@ export function ItemForm({
               className="w-full h-10 px-3 border-2 border-black font-mono font-bold text-xs uppercase outline-none focus:border-4"
             />
           </div>
-          <div className="w-3/4 flex flex-col gap-1">
+          <div className="w-full sm:w-3/4 flex flex-col gap-1">
             <label className="text-[10px] font-bold text-black uppercase">Item Name</label>
             <input
               type="text"
@@ -130,8 +130,8 @@ export function ItemForm({
         </div>
 
         {/* Row 2: Category & Price */}
-        <div className="flex gap-2 w-full">
-          <div className="w-1/2 flex flex-col gap-1">
+        <div className="flex flex-col sm:flex-row gap-2 w-full">
+          <div className="w-full sm:w-1/2 flex flex-col gap-1">
             <label className="text-[10px] font-bold text-black uppercase">Category</label>
             <div className="relative w-full">
               <button
@@ -173,7 +173,7 @@ export function ItemForm({
               )}
             </div>
           </div>
-          <div className="w-1/2 flex flex-col gap-1">
+          <div className="w-full sm:w-1/2 flex flex-col gap-1">
             <label className="text-[10px] font-bold text-black uppercase">Price</label>
             <div className="relative w-full">
               <span className="absolute inset-y-0 left-0 flex items-center pl-3 font-bold text-black text-xs">₹</span>

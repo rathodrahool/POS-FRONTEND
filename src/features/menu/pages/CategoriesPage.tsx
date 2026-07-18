@@ -24,7 +24,7 @@ export default function CategoriesPage() {
       />
 
       {/* Side-Panel drawer (matches h4.html fixed right top-0 right-0 h-full w-[30%]) */}
-      <div className="fixed top-0 right-0 h-full w-[30%] min-w-[380px] bg-white z-20 flex flex-col border-l-2 border-black shadow-none rounded-none">
+      <div className="fixed top-0 right-0 h-full w-full sm:w-[50%] md:w-[35%] sm:min-w-[380px] max-w-full bg-white z-20 flex flex-col border-l-2 border-black shadow-none rounded-none">
         <CategoryList className="w-full h-full border-none max-w-none mx-0" />
       </div>
 

@@ -84,4 +84,20 @@ select:focus {
   animation: slide-in 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* ── Responsive Table Grid overrides ───────────────────────── */
+@media (max-width: 1023px) {
+  .responsive-table-grid {
+    grid-template-columns: repeat(3, 1fr) !important;
+    grid-template-rows: repeat(auto-fill, minmax(130px, 1fr)) !important;
+    overflow-y: auto !important;
+  }
+}
+@media (max-width: 639px) {
+  .responsive-table-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    grid-template-rows: repeat(auto-fill, minmax(110px, 1fr)) !important;
+    overflow-y: auto !important;
+  }
+}
+
 
