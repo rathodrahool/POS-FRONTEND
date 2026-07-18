@@ -13,6 +13,7 @@ export interface Bill {
   paidAt?: string
   paymentMethod?: PaymentMethod
   customerName?: string
+  taxPercent: number
 }
 
 export interface PayBillPayload {

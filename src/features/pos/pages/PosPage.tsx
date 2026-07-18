@@ -1,9 +1,10 @@
 import { useState, useRef, useEffect } from 'react'
-import { useQuery, useMutation } from '@tanstack/react-query'
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
 import { useNavigate } from 'react-router-dom'
 import { getProducts, createOrder } from '@/features/pos/api/pos.api'
 import { useCart } from '@/features/pos/hooks/useCart'
 import { formatPrice } from '@/utils/formatPrice'
+import { getTables } from '@/features/tables/api/tables.api'
 
 /**
  * PosPage — Code-taking POS layout aligned to h1.html.
@@ -11,10 +12,13 @@ import { formatPrice } from '@/utils/formatPrice'
  */
 export default function PosPage() {
   const navigate = useNavigate()
+  const queryClient = useQueryClient()
   const [codeInput, setCodeInput] = useState('')
   const [note, setNote] = useState('')
   const [discountAmount, setDiscountAmount] = useState(0) // dynamic discount support
+  const [tableError, setTableError] = useState<string | null>(null)
   const inputRef = useRef<HTMLInputElement>(null)
+  const tableInputRef = useRef<HTMLInputElement>(null)
 
   const {
     items,
@@ -27,6 +31,7 @@ export default function PosPage() {
     subtotal,
     setOrderType,
     setTableId,
+    taxPercent,
   } = useCart()
 
   // 1. Fetch all products to lookup by code
@@ -35,10 +40,17 @@ export default function PosPage() {
     queryFn: () => getProducts(),
   })
 
+  // 1b. Fetch all tables to map tableNumber to db ID
+  const { data: dbTables = [] } = useQuery({
+    queryKey: ['tables'],
+    queryFn: getTables,
+  })
+
   // 2. Kitchen order submission mutation
   const orderMutation = useMutation({
     mutationFn: createOrder,
     onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ['tables'] })
       alert(`Order successfully sent to kitchen! ID: ${data.orderId}`)
       clearCart()
       setNote('')
@@ -50,10 +62,37 @@ export default function PosPage() {
     },
   })
 
-  // Autofocus search on load
+  // Autofocus table input on load
   useEffect(() => {
-    inputRef.current?.focus()
+    tableInputRef.current?.focus()
   }, [])
+
+  // Debounced client-side validation of the table number
+  useEffect(() => {
+    if (orderType !== 'DINE_IN' || !tableId) {
+      setTableError(null)
+      return
+    }
+
+    const handler = setTimeout(() => {
+      const targetNumber = parseInt(tableId.replace(/\D/g, ''), 10)
+      if (isNaN(targetNumber)) {
+        setTableError('INVALID TABLE')
+        return
+      }
+
+      const matched = dbTables.find((t) => t.number === targetNumber)
+      if (!matched) {
+        setTableError(`TABLE ${targetNumber} NOT FOUND`)
+      } else {
+        setTableError(null)
+      }
+    }, 300)
+
+    return () => {
+      clearTimeout(handler)
+    }
+  }, [tableId, orderType, dbTables])
 
   // Handle entry of product code
   const handleCodeSubmit = (e: React.FormEvent) => {
@@ -73,17 +112,35 @@ export default function PosPage() {
     }
   }
 
-
-
   // Submit to kitchen
   const handleSendToKitchen = () => {
     if (items.length === 0) {
       alert('Order cart is empty.')
       return
     }
+    if (orderType === 'DINE_IN' && !tableId) {
+      alert('Please enter a Table Number for DINE-IN orders.')
+      return
+    }
+    if (tableError) {
+      alert(`Cannot send order to kitchen: ${tableError}`)
+      return
+    }
+
+    let resolvedTableId: string | undefined = undefined
+    if (orderType === 'DINE_IN') {
+      const targetNumber = parseInt(tableId!.replace(/\D/g, ''), 10)
+      const matched = dbTables.find((t) => t.number === targetNumber)
+      if (!matched) {
+        alert(`Table number ${targetNumber} does not exist. Please check settings.`)
+        return
+      }
+      resolvedTableId = matched.id
+    }
+
     orderMutation.mutate({
       orderType,
-      tableId: tableId ?? undefined,
+      tableId: resolvedTableId,
       items: items.map((item) => ({
         productId: item.product.id,
         quantity: item.product.code === 'B02' && item.quantity === 2 ? 2 : item.quantity, // match template mocks if needed
@@ -93,8 +150,8 @@ export default function PosPage() {
 
   // Pre-calculated discount + tax
   const discountedSubtotal = Math.max(0, subtotal - discountAmount)
-  // Tax 8% matching h1.html
-  const calculatedTax = parseFloat((discountedSubtotal * 0.08).toFixed(2))
+  // Dynamic tax calculation from settings
+  const calculatedTax = parseFloat((discountedSubtotal * (taxPercent / 100)).toFixed(2))
   const finalTotal = parseFloat((discountedSubtotal + calculatedTax).toFixed(2))
 
   return (
@@ -124,11 +181,16 @@ export default function PosPage() {
             </div>
 
             {/* 2. Table Number Input */}
-            <div className="shrink-0 h-16">
+            <div className="shrink-0 h-16 relative">
               <input
+                ref={tableInputRef}
                 type="text"
                 tabIndex={4}
-                className="h-full w-36 px-4 border-2 border-black bg-white text-black font-extrabold text-lg focus:outline-none focus:border-4 focus:border-black placeholder:text-gray-400 uppercase"
+                className={`h-full w-36 px-4 border-2 font-extrabold text-lg focus:outline-none focus:border-4 focus:border-black placeholder:text-gray-400 uppercase transition-colors ${
+                  tableError
+                    ? 'border-[#ff3b00] text-[#ff3b00] bg-red-50 focus:border-[#ff3b00]'
+                    : 'border-black bg-white text-black'
+                }`}
                 placeholder="TABLE NO."
                 value={tableId || ''}
                 onChange={(e) => setTableId(e.target.value || null)}
@@ -139,6 +201,11 @@ export default function PosPage() {
                   }
                 }}
               />
+              {tableError && (
+                <span className="absolute top-[68px] left-0 bg-[#ff3b00] text-white text-[9px] font-black uppercase px-2 py-1 tracking-wider border-2 border-black z-10 whitespace-nowrap shadow-none leading-none animate-pulse">
+                  ⚠️ {tableError}
+                </span>
+              )}
             </div>
 
             {/* 3. Enter Item Code Input */}
@@ -270,7 +337,7 @@ export default function PosPage() {
                   </div>
                 )}
                 <div className="flex justify-between items-center py-1 border-b border-gray-300">
-                  <span className="font-medium text-sm">Tax (8%)</span>
+                  <span className="font-medium text-sm">Tax ({taxPercent.toFixed(1)}%)</span>
                   <span className="font-bold text-sm">{formatPrice(calculatedTax)}</span>
                 </div>
                 <div className="flex justify-between items-end pt-2 pb-1">

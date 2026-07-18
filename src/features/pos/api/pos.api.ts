@@ -1,7 +1,8 @@
 import { api } from '@/lib/axios'
+import { RawProduct } from '@/features/api-raw.types'
 import { Category, Product, CreateOrderPayload } from '../types/pos.types'
 
-export function mapItemToProduct(item: any): Product {
+export function mapItemToProduct(item: RawProduct): Product {
   return {
     id: item.id,
     name: item.name,
@@ -35,6 +36,22 @@ export async function getProducts(categoryId?: string): Promise<Product[]> {
  * Create a new order at check out.
  */
 export async function createOrder(payload: CreateOrderPayload): Promise<{ orderId: string }> {
-  const response = await api.post('/orders', payload)
-  return response.data.data
+  let parsedTableId: number | undefined = undefined
+  if (payload.tableId) {
+    const numericPart = payload.tableId.replace(/\D/g, '')
+    if (numericPart) {
+      parsedTableId = parseInt(numericPart, 10)
+    }
+  }
+
+  const backendPayload = {
+    orderType: payload.orderType,
+    tableId: parsedTableId,
+    items: payload.items.map((item) => ({
+      menuItemId: item.productId,
+      quantity: item.quantity,
+    })),
+  }
+  const response = await api.post('/orders', backendPayload)
+  return { orderId: response.data.data.id }
 }

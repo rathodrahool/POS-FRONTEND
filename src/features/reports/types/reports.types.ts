@@ -1,4 +1,4 @@
-import { PaymentMethod } from '@/types/common.types'
+import { PaymentMethod, OrderLineItem } from '@/types/common.types'
 
 export interface DailySummary {
   totalSales: number
@@ -14,4 +14,6 @@ export interface Transaction {
   paymentMethod: PaymentMethod
   paidAt: string
   customerName: string
+  // Real item snapshots from the backend order
+  items: OrderLineItem[]
 }

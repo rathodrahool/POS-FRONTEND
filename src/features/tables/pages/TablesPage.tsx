@@ -173,7 +173,7 @@ export default function TablesPage() {
                     <span className="text-black">{formatPrice(previewOrder.subtotal)}</span>
                   </div>
                   <div className="flex justify-between items-center text-sm font-semibold">
-                    <span className="text-gray-700">Tax (10%)</span>
+                    <span className="text-gray-700">Tax ({previewOrder.taxPercent.toFixed(1)}%)</span>
                     <span className="text-black">{formatPrice(previewOrder.tax)}</span>
                   </div>
                   <div className="flex justify-between items-center mt-2 pt-2 border-t-2 border-black">

@@ -1,7 +1,8 @@
 import { api } from '@/lib/axios'
+import { RawProduct } from '@/features/api-raw.types'
 import { Category, Product } from '@/features/pos/types/pos.types'
 
-export function mapItemToProduct(item: any): Product {
+export function mapItemToProduct(item: RawProduct): Product {
   return {
     id: item.id,
     name: item.name,

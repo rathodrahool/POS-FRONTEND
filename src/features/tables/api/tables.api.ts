@@ -1,10 +1,12 @@
 import { api } from '@/lib/axios'
+import { RawTable, RawOrder } from '@/features/api-raw.types'
 import { Table, OrderPreview } from '../types/table.types'
+import { useSettingsStore } from '@/features/settings/store/settings.store'
 
 /**
  * Map raw backend RestTable record to the frontend Table model.
  */
-export function mapTableToFrontend(table: any): Table {
+export function mapTableToFrontend(table: RawTable): Table {
   return {
     id: table.id.toString(),
     number: table.tableNumber,
@@ -20,22 +22,44 @@ export function mapTableToFrontend(table: any): Table {
 /**
  * Map raw backend OrderEntity to frontend OrderPreview representation.
  */
-export function mapOrderToPreview(order: any): OrderPreview {
+export function mapOrderToPreview(order: RawOrder): OrderPreview {
+  const items = (order.items || []).map((item) => ({
+    id: item.id,
+    productId: item.menuItemId,
+    name: item.itemNameSnapshot,
+    quantity: Number(item.quantity),
+    unitPrice: typeof item.priceSnapshot === 'string' ? parseFloat(item.priceSnapshot) : Number(item.priceSnapshot),
+    totalPrice: (typeof item.priceSnapshot === 'string' ? parseFloat(item.priceSnapshot) : Number(item.priceSnapshot)) * Number(item.quantity)
+  }))
+
+  const subtotalVal = items.reduce((sum, item) => sum + item.totalPrice, 0)
+  const isBilledOrPaid = order.status === 'BILLED' || order.status === 'PAID'
+
+  const subtotal = isBilledOrPaid
+    ? (typeof order.subtotal === 'string' ? parseFloat(order.subtotal) : Number(order.subtotal))
+    : subtotalVal
+
+  const taxPercent = isBilledOrPaid
+    ? (typeof order.taxPercent === 'string' ? parseFloat(order.taxPercent) : Number(order.taxPercent ?? 0))
+    : useSettingsStore.getState().taxPercent
+
+  const tax = isBilledOrPaid
+    ? (typeof order.taxAmount === 'string' ? parseFloat(order.taxAmount) : Number(order.taxAmount))
+    : subtotal * (taxPercent / 100)
+
+  const total = isBilledOrPaid
+    ? (typeof order.total === 'string' ? parseFloat(order.total) : Number(order.total))
+    : subtotal + tax
+
   return {
     orderId: order.id,
     tableId: order.tableId ? order.tableId.toString() : '',
     tableName: order.tableId ? `TABLE ${order.tableId}` : 'WALK-IN',
-    subtotal: typeof order.subtotal === 'string' ? parseFloat(order.subtotal) : Number(order.subtotal),
-    tax: typeof order.taxAmount === 'string' ? parseFloat(order.taxAmount) : Number(order.taxAmount),
-    total: typeof order.total === 'string' ? parseFloat(order.total) : Number(order.total),
-    items: (order.items || []).map((item: any) => ({
-      id: item.id,
-      productId: item.menuItemId,
-      name: item.itemNameSnapshot,
-      quantity: Number(item.quantity),
-      unitPrice: typeof item.priceSnapshot === 'string' ? parseFloat(item.priceSnapshot) : Number(item.priceSnapshot),
-      totalPrice: (typeof item.priceSnapshot === 'string' ? parseFloat(item.priceSnapshot) : Number(item.priceSnapshot)) * Number(item.quantity)
-    }))
+    subtotal,
+    tax,
+    total,
+    taxPercent,
+    items
   }
 }
 

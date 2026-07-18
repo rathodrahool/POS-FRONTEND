@@ -1,4 +1,5 @@
 import { useCartStore } from '../store/cart.store'
+import { useSettingsStore } from '@/features/settings/store/settings.store'
 
 /**
  * Hook interface wrapper to expose core cart details.
@@ -17,10 +18,13 @@ export function useCart() {
   const setTableId = useCartStore((s) => s.setTableId)
   const clearCart = useCartStore((s) => s.clearCart)
 
-  // Calcs
+  // Settings
+  const taxPercent = useSettingsStore((s) => s.taxPercent)
+
+  // Calcs computed dynamically from the reactive taxPercent setting
   const subtotal = useCartStore((s) => s.getCartSubtotal())
-  const tax = useCartStore((s) => s.getCartTax())
-  const total = useCartStore((s) => s.getCartTotal())
+  const tax = subtotal * (taxPercent / 100)
+  const total = subtotal + tax
 
   return {
     items,
@@ -35,5 +39,6 @@ export function useCart() {
     subtotal,
     tax,
     total,
+    taxPercent,
   }
 }

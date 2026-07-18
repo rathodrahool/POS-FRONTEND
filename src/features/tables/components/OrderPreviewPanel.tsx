@@ -101,7 +101,7 @@ export function OrderPreviewPanel({
           <PriceDisplay amount={preview.subtotal} size="sm" />
         </div>
         <div className="flex justify-between text-[var(--font-size-xs)] font-bold text-[#0d0d0d]/50">
-          <span>TAX (5%)</span>
+          <span>TAX ({preview.taxPercent.toFixed(1)}%)</span>
           <PriceDisplay amount={preview.tax} size="sm" />
         </div>
         <div className="flex justify-between items-center text-[var(--font-size-base)] font-bold pt-[var(--spacing-sm)] mt-[var(--spacing-sm)] border-t-[1px] border-dashed border-[#0d0d0d]">

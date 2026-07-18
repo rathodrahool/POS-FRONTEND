@@ -4,43 +4,6 @@ import { getDailySummary, getTransactions } from '@/features/reports/api/reports
 import { formatPrice } from '@/utils/formatPrice'
 import { cn } from '@/utils/cn'
 
-interface StuffedItem {
-  name: string
-  qty: number
-  price: number
-}
-
-// Generate deterministic items based on mock transaction details
-function getMockItemsForTxn(txnId: string, total: number): StuffedItem[] {
-  if (txnId === 'txn-1') {
-    return [
-      { name: 'SIGNATURE BURGER', qty: 2, price: 180 },
-      { name: 'TRUFFLE FRIES', qty: 1, price: 90 },
-      { name: 'COLA (CAN)', qty: 1, price: 33 },
-    ]
-  }
-  if (txnId === 'txn-2') {
-    return [
-      { name: 'MARGHERITA PIZZA', qty: 2, price: 300 },
-      { name: 'GARLIC BREAD', qty: 1, price: 110 },
-      { name: 'DRAFT BEER', qty: 1, price: 67 },
-    ]
-  }
-  if (txnId === 'txn-3') {
-    return [
-      { name: 'SPARKLING WATER', qty: 2, price: 60 },
-    ]
-  }
-  if (txnId === 'txn-4') {
-    return [
-      { name: 'WAGYU BURGER', qty: 1, price: 720 },
-      { name: 'LEMONADE', qty: 2, price: 115 },
-    ]
-  }
-  return [
-    { name: 'GOURMET BURNOUT MEAL', qty: 1, price: total },
-  ]
-}
 
 /**
  * ReportsPage — central sales ledger console matching h7.html 100%.
@@ -152,12 +115,14 @@ export default function ReportsPage() {
                 </thead>
                 <tbody>
                   {transactions.map((txn, idx) => {
-                    const items = getMockItemsForTxn(txn.id, txn.total)
+                    const items = txn.items ?? []
                     const hourMinute = new Date(txn.paidAt).toLocaleTimeString([], {
                       hour: '2-digit',
                       minute: '2-digit',
                     })
-                    const itemsString = items.map((it) => `${it.qty}x ${it.name}`).join(', ')
+                    const itemsString = items
+                      .map((it) => `${it.quantity}x ${it.name}`)
+                      .join(', ')
 
                     const isExpanded = expandedTxnId === txn.id
 
@@ -189,8 +154,8 @@ export default function ReportsPage() {
                               <div className="flex flex-col gap-1.5 py-1">
                                 {items.map((line, lIdx) => (
                                   <div key={lIdx} className="flex justify-between items-center border-b border-black/5 last:border-b-0 py-1 hover:bg-black/5 px-1 animate-fadeIn">
-                                    <span className="uppercase text-black font-bold">{line.qty}x {line.name}</span>
-                                    <span className="font-mono text-gray-700 font-bold">{formatPrice(line.price * line.qty)}</span>
+                                    <span className="uppercase text-black font-bold">{line.quantity}x {line.name}</span>
+                                    <span className="font-mono text-gray-700 font-bold">{formatPrice(line.totalPrice)}</span>
                                   </div>
                                 ))}
                                 <div className="flex items-center justify-center pt-1 gap-1 text-[10px] text-gray-400 font-black uppercase">

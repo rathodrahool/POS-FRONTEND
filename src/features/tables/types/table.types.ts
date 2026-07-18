@@ -18,5 +18,6 @@ export interface OrderPreview {
   subtotal: number
   tax: number
   total: number
+  taxPercent: number
   items: OrderLineItem[]
 }

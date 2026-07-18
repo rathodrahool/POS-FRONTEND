@@ -2,6 +2,7 @@ import { create } from 'zustand'
 import { withDevtools } from '@/lib/zustand'
 import { OrderType } from '@/types/common.types'
 import { CartItem, Product } from '../types/pos.types'
+import { useSettingsStore } from '@/features/settings/store/settings.store'
 
 interface CartStore {
   items: CartItem[]
@@ -81,8 +82,8 @@ export const useCartStore = create<CartStore>()(
       },
 
       getCartTax: () => {
-        // CGST (2.5%) + SGST (2.5%) = 5% tax rate
-        return get().getCartSubtotal() * 0.05
+        const taxPercentSetting = useSettingsStore.getState().taxPercent
+        return get().getCartSubtotal() * (taxPercentSetting / 100)
       },
 
       getCartTotal: () => {

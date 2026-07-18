@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import { useMutation } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { cn } from '@/utils/cn'
 import { TabBar } from '@/components/ui/TabBar'
 import { StickyActionBar } from '@/components/ui/StickyActionBar'
@@ -9,6 +9,7 @@ import { OrderType } from '@/types/common.types'
 import { OrderItem } from './OrderItem'
 import { useCart } from '../hooks/useCart'
 import { createOrder } from '../api/pos.api'
+import { getTables } from '@/features/tables/api/tables.api'
 
 interface OrderPanelProps {
   className?: string
@@ -27,6 +28,7 @@ const ORDER_TYPES: { label: string; value: OrderType }[] = [
  */
 export function OrderPanel({ className }: OrderPanelProps) {
   const navigate = useNavigate()
+  const queryClient = useQueryClient()
   const {
     items,
     orderType,
@@ -39,12 +41,20 @@ export function OrderPanel({ className }: OrderPanelProps) {
     subtotal,
     tax,
     total,
+    taxPercent,
   } = useCart()
+
+  // Dynamic DB Tables list
+  const { data: dbTables = [] } = useQuery({
+    queryKey: ['tables'],
+    queryFn: getTables,
+  })
 
   // Send Order Mutation
   const checkoutMutation = useMutation({
     mutationFn: createOrder,
     onSuccess: (data) => {
+      queryClient.invalidateQueries({ queryKey: ['tables'] })
       clearCart()
       navigate(`/bill/${data.orderId}`)
     },
@@ -52,9 +62,25 @@ export function OrderPanel({ className }: OrderPanelProps) {
 
   const handleSendToKitchen = () => {
     if (items.length === 0) return
+    if (orderType === 'DINE_IN' && !tableId) {
+      alert('Please select a Table Number for DINE-IN orders.')
+      return
+    }
+
+    let resolvedTableId: string | undefined = undefined
+    if (orderType === 'DINE_IN') {
+      const targetNumber = parseInt(tableId!.replace(/\D/g, ''), 10)
+      const matched = dbTables.find((t) => t.number === targetNumber)
+      if (!matched) {
+        alert(`Table number ${targetNumber} does not exist. Please check settings.`)
+        return
+      }
+      resolvedTableId = matched.id
+    }
+
     checkoutMutation.mutate({
       orderType,
-      tableId: tableId ?? undefined,
+      tableId: resolvedTableId,
       items: items.map((i) => ({
         productId: i.product.id,
         quantity: i.quantity,
@@ -90,13 +116,11 @@ export function OrderPanel({ className }: OrderPanelProps) {
                          border-[var(--border-width)] border-[#0d0d0d] rounded-0 bg-white"
             >
               <option value="">SELECT TABLE</option>
-              <option value="tbl-1">TABLE 1</option>
-              <option value="tbl-2">TABLE 2</option>
-              <option value="tbl-3">TABLE 3</option>
-              <option value="tbl-4">TABLE 4</option>
-              <option value="tbl-5">TABLE 5</option>
-              <option value="tbl-6">TABLE 6</option>
-              <option value="tbl-7">TABLE 7</option>
+              {dbTables.map((table) => (
+                <option key={table.id} value={table.number.toString()}>
+                  TABLE {table.number}
+                </option>
+              ))}
             </select>
           </div>
         )}
@@ -131,7 +155,7 @@ export function OrderPanel({ className }: OrderPanelProps) {
           <PriceDisplay amount={subtotal} size="sm" />
         </div>
         <div className="flex justify-between text-[var(--font-size-sm)]">
-          <span className="font-bold text-[#0d0d0d]/40">TAX (5.0%)</span>
+          <span className="font-bold text-[#0d0d0d]/40">TAX ({taxPercent.toFixed(1)}%)</span>
           <PriceDisplay amount={tax} size="sm" />
         </div>
         <div className="flex justify-between items-center text-[var(--font-size-lg)] font-bold pt-[var(--spacing-xs)] mt-[var(--spacing-xs)] border-t-[1px] border-dashed border-[#0d0d0d]">

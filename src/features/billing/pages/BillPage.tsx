@@ -154,7 +154,7 @@ export default function BillPage() {
               <span className="font-mono text-black">{formatPrice(bill.subtotal)}</span>
             </div>
             <div className="flex justify-between items-center text-xs font-bold">
-              <span className="text-black uppercase">TAX (8.5%)</span>
+              <span className="text-black uppercase">TAX ({bill.taxPercent.toFixed(1)}%)</span>
               <span className="font-mono text-black">{formatPrice(bill.tax)}</span>
             </div>
             <div className="flex justify-between items-end pt-2 border-t border-black">
