@@ -57,12 +57,14 @@ export default function ReportsPage() {
   const { data: summary } = useQuery({
     queryKey: ['dailySummary', activeDateFrom, activeDateTo],
     queryFn: () => getDailySummary({ dateFrom: activeDateFrom, dateTo: activeDateTo }),
+    staleTime: 0,
   })
 
   // 2. Fetch past transaction history lists
   const { data: transactions = [], isLoading: isTransactionsLoading } = useQuery({
     queryKey: ['transactions', activeDateFrom, activeDateTo],
     queryFn: () => getTransactions({ dateFrom: activeDateFrom, dateTo: activeDateTo }),
+    staleTime: 0,
   })
 
   // Calculate sum of active transactions on screen
