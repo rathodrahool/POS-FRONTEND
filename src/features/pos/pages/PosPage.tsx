@@ -7,6 +7,7 @@ import { Product } from '@/features/pos/types/pos.types'
 import { formatPrice } from '@/utils/formatPrice'
 import { getTables } from '@/features/tables/api/tables.api'
 import { toast } from '@/hooks/useToast'
+import { getCategories } from '@/features/menu/api/menu.api'
 
 /**
  * PosPage — Code-taking POS layout aligned to h1.html.
@@ -20,8 +21,24 @@ export default function PosPage() {
   const [discountAmount, setDiscountAmount] = useState(0) // dynamic discount support
   const [tableError, setTableError] = useState<string | null>(null)
   const [suggestions, setSuggestions] = useState<Product[]>([])
+  const [isBrowseModalOpen, setIsBrowseModalOpen] = useState(false)
+  const [activeCategoryId, setActiveCategoryId] = useState<string | null>(null)
+  const [itemsLimit, setItemsLimit] = useState(30)
   const inputRef = useRef<HTMLInputElement>(null)
   const tableInputRef = useRef<HTMLInputElement>(null)
+
+  // Reset items scroll limit when category changes
+  useEffect(() => {
+    setItemsLimit(30)
+  }, [activeCategoryId])
+
+  const handleModalGridScroll = (e: React.UIEvent<HTMLElement>) => {
+    const { scrollTop, scrollHeight, clientHeight } = e.currentTarget
+    // If we scroll within 120 pixels of the bottom, load the next 30 items
+    if (scrollHeight - scrollTop <= clientHeight + 120) {
+      setItemsLimit((prev) => prev + 30)
+    }
+  }
 
   const {
     items,
@@ -47,6 +64,12 @@ export default function PosPage() {
   const { data: dbTables = [] } = useQuery({
     queryKey: ['tables'],
     queryFn: getTables,
+  })
+
+  // 1c. Fetch all categories for modal list
+  const { data: categories = [] } = useQuery({
+    queryKey: ['categories'],
+    queryFn: getCategories,
   })
 
   // 2. Kitchen order submission mutation
@@ -287,7 +310,8 @@ export default function PosPage() {
           </div>
 
           <button
-            onClick={() => navigate('/menu')}
+            type="button"
+            onClick={() => setIsBrowseModalOpen(true)}
             className="font-bold text-sm text-black underline hover:bg-black hover:text-white w-max px-1 py-0.5 mt-1 transition-none text-left bg-transparent border-none cursor-pointer"
           >
             Browse Menu Instead
@@ -430,6 +454,97 @@ export default function PosPage() {
           </div>
         </section>
       </main>
+
+      {isBrowseModalOpen && (
+        <div className="fixed inset-0 bg-black/75 z-55 flex items-center justify-center p-4">
+          {/* Brutalist Modal Design Frame */}
+          <div className="w-full max-w-[800px] h-[80vh] bg-white border-4 border-black flex flex-col rounded-none shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+            
+            {/* Header */}
+            <div className="bg-black text-white p-4 border-b-4 border-black flex justify-between items-center shrink-0">
+              <h2 className="font-black text-lg tracking-tight uppercase m-0 leading-none">
+                BROWSE ALL MENU ITEMS
+              </h2>
+              <button
+                type="button"
+                onClick={() => setIsBrowseModalOpen(false)}
+                className="text-white hover:text-[#ff3b00] font-black text-lg bg-transparent border-none cursor-pointer p-1 leading-none outline-none"
+              >
+                ✕
+              </button>
+            </div>
+
+            {/* Sidebar + Main Grid Content */}
+            <div className="flex-1 flex overflow-hidden min-h-0 bg-gray-100">
+              
+              {/* Left Category List */}
+              <aside className="w-48 bg-white border-r-2 border-black flex flex-col overflow-y-auto shrink-0 select-none">
+                <button
+                  type="button"
+                  onClick={() => setActiveCategoryId(null)}
+                  className={`w-full text-left px-4 py-3 border-b-2 border-black font-black text-xs uppercase cursor-pointer transition-none ${
+                    activeCategoryId === null ? 'bg-[#ff3b00] text-white' : 'bg-white text-black hover:bg-gray-100'
+                  }`}
+                >
+                  [ ALL ITEMS ]
+                </button>
+                {categories.map((cat) => (
+                  <button
+                    key={cat.id}
+                    type="button"
+                    onClick={() => setActiveCategoryId(cat.id)}
+                    className={`w-full text-left px-4 py-3 border-b-2 border-black font-black text-xs uppercase cursor-pointer transition-none ${
+                      activeCategoryId === cat.id ? 'bg-[#ff3b00] text-white' : 'bg-white text-black hover:bg-gray-100'
+                    }`}
+                  >
+                    {cat.name}
+                  </button>
+                ))}
+              </aside>
+
+              {/* Right Items Grid (Virtualized / Lazy Rendered on Scroll) */}
+              <main
+                onScroll={handleModalGridScroll}
+                className="flex-1 p-4 overflow-y-auto min-h-0 animate-fadeIn"
+              >
+                <div className="grid grid-cols-2 lg:grid-cols-3 gap-3">
+                  {products
+                    .filter(
+                      (p) =>
+                        p.isAvailable &&
+                        (!activeCategoryId || p.categoryId === activeCategoryId)
+                    )
+                    .slice(0, itemsLimit)
+                    .map((p) => (
+                      <button
+                        key={p.id}
+                        type="button"
+                        onClick={() => {
+                          addItem(p)
+                          toast.success(`ADDED ${p.name} TO CART`)
+                        }}
+                        className="bg-white border-2 border-black p-3 text-left flex flex-col justify-between hover:bg-black hover:text-white cursor-pointer group transition-all select-none rounded-none active:translate-x-[2px] active:translate-y-[2px]"
+                      >
+                        <div className="flex flex-col gap-1">
+                          <span className="font-mono text-[9px] text-gray-500 group-hover:text-gray-400 font-bold uppercase tracking-wider">
+                            {p.code}
+                          </span>
+                          <span className="font-black text-sm uppercase leading-tight line-clamp-2">
+                            {p.name}
+                          </span>
+                        </div>
+                        <span className="font-mono text-xs font-black text-[#ff3b00] group-hover:text-white mt-3 block">
+                          {formatPrice(p.price)}
+                        </span>
+                      </button>
+                    ))}
+                </div>
+              </main>
+
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

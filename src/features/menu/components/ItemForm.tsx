@@ -43,6 +43,7 @@ export function ItemForm({
   const [description, setDescription] = useState('')
   const [isAvailable, setIsAvailable] = useState(true)
   const [prepTime, setPrepTime] = useState(10) // default value
+  const [isCategoryDropdownOpen, setIsCategoryDropdownOpen] = useState(false)
 
   // 1. Fetch categories
   const { data: categories = [] } = useQuery({
@@ -132,19 +133,45 @@ export function ItemForm({
         <div className="flex gap-2 w-full">
           <div className="w-1/2 flex flex-col gap-1">
             <label className="text-[10px] font-bold text-black uppercase">Category</label>
-            <select
-              value={categoryId}
-              required
-              onChange={(e) => setCategoryId(e.target.value)}
-              className="w-full h-10 px-3 border-2 border-black font-bold text-xs uppercase bg-white cursor-pointer outline-none"
-            >
-              <option value="">SELECT CATEGORY</option>
-              {categories.map((cat) => (
-                <option key={cat.id} value={cat.id}>
-                  {cat.name}
-                </option>
-              ))}
-            </select>
+            <div className="relative w-full">
+              <button
+                type="button"
+                onClick={() => setIsCategoryDropdownOpen(!isCategoryDropdownOpen)}
+                className="w-full h-10 px-3 border-2 border-black font-bold text-xs uppercase bg-white cursor-pointer outline-none flex justify-between items-center text-left"
+              >
+                <span>
+                  {categories.find((c) => c.id === categoryId)?.name || 'SELECT CATEGORY'}
+                </span>
+                <span className="material-symbols-outlined !text-[16px]">
+                  {isCategoryDropdownOpen ? 'expand_less' : 'expand_more'}
+                </span>
+              </button>
+              
+              <input
+                type="hidden"
+                value={categoryId}
+                required
+                readOnly
+              />
+
+              {isCategoryDropdownOpen && (
+                <div className="absolute top-[42px] left-0 right-0 max-h-40 overflow-y-auto bg-white border-2 border-black z-30 shadow-none">
+                  {categories.map((cat) => (
+                    <button
+                      key={cat.id}
+                      type="button"
+                      onClick={() => {
+                        setCategoryId(cat.id)
+                        setIsCategoryDropdownOpen(false)
+                      }}
+                      className="w-full text-left px-3 py-2 hover:bg-black hover:text-white border-b border-black last:border-b-0 font-bold text-xs uppercase cursor-pointer bg-white text-black transition-none"
+                    >
+                      {cat.name}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
           </div>
           <div className="w-1/2 flex flex-col gap-1">
             <label className="text-[10px] font-bold text-black uppercase">Price</label>
